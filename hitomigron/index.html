@@ -17,6 +17,7 @@
 </section>
 </main>
 <script src="hitomi-hd.js"></script><script src="pig-hd.js"></script>
+<script src="hitomi-idle.js"></script><script src="pig-idle.js"></script>
 <script>
 const canvas = document.querySelector('canvas');
 const ctx = canvas.getContext('2d');
@@ -30,7 +31,7 @@ const controls = new Set(players.flatMap(p => p.keys));
 addEventListener('keydown', e => { if(controls.has(e.code)){e.preventDefault();keys.add(e.code);} });
 addEventListener('keyup', e => keys.delete(e.code));
 for(const p of players) {
-  Object.assign(p,{dx:0,dy:0,row:2,phase:0,pointer:null,image:new Image()});
+  Object.assign(p,{dx:0,dy:0,row:2,phase:0,idlePhase:0,walking:false,pointer:null,image:new Image(),idleImage:new Image()});
   const pad = document.getElementById(p.pad);
   const stick = pad.firstElementChild;
   const reset = () => {p.pointer=null;p.dx=0;p.dy=0;stick.style.transform='';};
@@ -101,24 +102,40 @@ function draw(now){
     const keyboardY=Number(keys.has(down))-Number(keys.has(up));
     let vx=keyboardX||keyboardY?keyboardX:p.dx,vy=keyboardX||keyboardY?keyboardY:p.dy;
     const mag=Math.hypot(vx,vy);
-    if(mag>.15){
+    p.walking=mag>.15;
+    if(p.walking){
+      p.idlePhase=0;
       vx/=Math.max(1,mag);vy/=Math.max(1,mag);
       p.row=directions[(Math.round(Math.atan2(vy,vx)/(Math.PI/4))+8)%8];
       p.x+=vx*135*dt/w;p.y+=vy*135*dt/h;
       p.phase=(p.phase+dt*11*Math.min(1,mag))%8;
-    }else p.phase=2;
+    }else{
+      p.phase=0;
+      p.idlePhase=reducedMotion.matches?0:(p.idlePhase+dt*3)%4;
+    }
     p.x=Math.min(1-width/2/w,Math.max(width/2/w,p.x));
     p.y=Math.min(1-8/h,Math.max((size+8)/h,p.y));
   }
   for(const p of [...players].sort((a,b)=>a.y-b.y)){
     const x=p.x*w,y=p.y*h;
     ctx.fillStyle='#66554418';ctx.beginPath();ctx.ellipse(x,y-3,width*.28,5,0,0,Math.PI*2);ctx.fill();
-    ctx.drawImage(p.image,Math.floor(p.phase)*160,p.row*160,160,160,x-width/2,y-size,width,size);
+    const still=!p.walking;
+    const sheet=still?p.idleImage:p.image;
+    const frame=Math.floor(still?p.idlePhase:p.phase);
+    ctx.drawImage(sheet,frame*160,p.row*160,160,160,x-width/2,y-size,width,size);
   }
   requestAnimationFrame(draw);
 }
-Promise.all(players.map(p=>new Promise((resolve,reject)=>{
-  p.image.onload=resolve;p.image.onerror=reject;p.image.src=window.sprites?.[p.asset]||'missing';
-}))).then(()=>{status.textContent='';requestAnimationFrame(draw);}).catch(()=>{status.textContent='The walk sheets could not load.';});
+function loadSprite(image, key){
+  return new Promise((resolve,reject)=>{
+    image.onload=resolve;
+    image.onerror=reject;
+    image.src=window.sprites?.[key]||'missing';
+  });
+}
+Promise.all(players.flatMap(p=>[
+  loadSprite(p.image,p.asset),
+  loadSprite(p.idleImage,p.asset+'Idle')
+])).then(()=>{status.textContent='';requestAnimationFrame(draw);}).catch(()=>{status.textContent='The walk sheets could not load.';});
 </script>
 </html>
