@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hitomi &amp; Grön</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff9f2;color:#392d44;font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:100dvh}main{width:min(980px,100%);padding:clamp(14px,3vw,30px)}h1{font:italic 600 clamp(29px,6vw,58px) Georgia,serif;margin:0 0 12px;color:#422f4b}canvas{display:block;width:100%;height:clamp(220px,53dvh,515px);border-radius:24px;background:#f8f1df;border:1px solid #e7dcc8}section{display:flex;justify-content:space-between;gap:14px;padding:14px 4px 0}.control{display:grid;justify-items:center;gap:5px}.pad{width:clamp(75px,16vw,104px);aspect-ratio:1;border-radius:50%;border:1px solid #e3b9cb;background:#f9dce8;box-shadow:inset 0 3px 8px #71304c12;display:grid;place-items:center;touch-action:none;user-select:none;cursor:grab}.control:last-child .pad{background:#ebe0fa;border-color:#d5c2e9}.stick{width:49%;aspect-ratio:1;border-radius:50%;background:#fff9fd;box-shadow:0 3px 9px #49263e25;pointer-events:none}.keys{font-size:12px;color:#64576d}#status{margin:0;font-size:13px;align-self:center;text-align:center}
+</style>
+<main>
+<h1>Hitomi &amp; Grön</h1>
+<canvas aria-label="Garden playfield"></canvas>
+<section aria-label="Character controls">
+<div class="control"><div id="left" class="pad" aria-label="Hitomi joystick"><div class="stick"></div></div><strong>Hitomi</strong><span class="keys">W A S D</span></div>
+<p id="status" role="status">Loading walk cycles…</p>
+<div class="control"><div id="right" class="pad" aria-label="Grön joystick"><div class="stick"></div></div><strong>Grön</strong><span class="keys">↑ ← ↓ →</span></div>
+</section>
+</main>
+<script src="hitomi.js"></script><script src="pig.js"></script>
+<script>
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+const status = document.querySelector('#status');
+const keys = new Set();
+const players = [
+  {asset:'hitomi', pad:'left', keys:['KeyA','KeyD','KeyW','KeyS'], x:.34, y:.59},
+  {asset:'pig', pad:'right', keys:['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'], x:.66, y:.59}
+];
+const controls = new Set(players.flatMap(p => p.keys));
+addEventListener('keydown', e => { if(controls.has(e.code)){e.preventDefault();keys.add(e.code);} });
+addEventListener('keyup', e => keys.delete(e.code));
+for(const p of players) {
+  Object.assign(p,{dx:0,dy:0,row:2,phase:0,pointer:null,image:new Image()});
+  const pad = document.getElementById(p.pad);
+  const stick = pad.firstElementChild;
+  const reset = () => {p.pointer=null;p.dx=0;p.dy=0;stick.style.transform='';};
+  function move(e) {
+    if(e.pointerId!==p.pointer)return;
+    const box=pad.getBoundingClientRect(), radius=box.width*.34;
+    const x=(e.clientX-box.left-box.width/2)/radius;
+    const y=(e.clientY-box.top-box.height/2)/radius;
+    const magnitude=Math.hypot(x,y);
+    p.dx=x/Math.max(1,magnitude);p.dy=y/Math.max(1,magnitude);
+    stick.style.transform='translate('+p.dx*radius+'px,'+p.dy*radius+'px)';
+  }
+  pad.addEventListener('pointerdown',e=>{if(p.pointer!==null)return;p.pointer=e.pointerId;pad.setPointerCapture(e.pointerId);move(e);});
+  pad.addEventListener('pointermove',move);
+  for(const event of ['pointerup','pointercancel','lostpointercapture']) pad.addEventListener(event,e=>{if(e.pointerId===p.pointer)reset();});
+  addEventListener('blur',()=>{keys.clear();reset();});
+}
+const directions=[0,4,2,5,1,7,3,6];
+let prior=0;
+function draw(now){
+  const dt=Math.min(.05,(now-(prior||now))/1000);prior=now;
+  const w=canvas.clientWidth,h=canvas.clientHeight,dpr=devicePixelRatio||1;
+  const pw=Math.round(w*dpr),ph=Math.round(h*dpr);
+  if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph;}
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,w,h);
+  const gradient=ctx.createLinearGradient(0,0,w,h);gradient.addColorStop(0,'#f9edda');gradient.addColorStop(1,'#e8edda');
+  ctx.fillStyle=gradient;ctx.fillRect(0,0,w,h);
+  for(let i=0;i<110;i++){
+    const x=((i*137.508)%100)/100*w,y=((i*57.721)%100)/100*h;
+    if(x>w*.13&&x<w*.87&&y>h*.22&&y<h*.82)continue;
+    ctx.fillStyle=['#c3c797','#d69ab3','#e2c18d'][i%3];
+    ctx.beginPath();ctx.ellipse(x,y,2+i%4,1+i%2,(i%7)*.5,0,Math.PI*2);ctx.fill();
+  }
+  const size=Math.min(120,Math.max(74,h*.3)), width=size*96/140;
+  for(const p of players) {
+    const [left,right,up,down]=p.keys;
+    const keyboardX=Number(keys.has(right))-Number(keys.has(left));
+    const keyboardY=Number(keys.has(down))-Number(keys.has(up));
+    let vx=keyboardX||keyboardY?keyboardX:p.dx,vy=keyboardX||keyboardY?keyboardY:p.dy;
+    const mag=Math.hypot(vx,vy);
+    if(mag>.15){
+      vx/=Math.max(1,mag);vy/=Math.max(1,mag);
+      p.row=directions[(Math.round(Math.atan2(vy,vx)/(Math.PI/4))+8)%8];
+      p.x+=vx*135*dt/w;p.y+=vy*135*dt/h;
+      p.phase=(p.phase+dt*11*Math.min(1,mag))%8;
+    }else p.phase=2;
+    p.x=Math.min(1-width/2/w,Math.max(width/2/w,p.x));
+    p.y=Math.min(1-8/h,Math.max((size+8)/h,p.y));
+  }
+  for(const p of [...players].sort((a,b)=>a.y-b.y)){
+    const x=p.x*w,y=p.y*h;
+    ctx.fillStyle='#66554418';ctx.beginPath();ctx.ellipse(x,y-3,width*.28,5,0,0,Math.PI*2);ctx.fill();
+    ctx.drawImage(p.image,Math.floor(p.phase)*96,p.row*140,96,140,x-width/2,y-size,width,size);
+  }
+  requestAnimationFrame(draw);
+}
+Promise.all(players.map(p=>new Promise((resolve,reject)=>{
+  p.image.onload=resolve;p.image.onerror=reject;p.image.src=window.sprites?.[p.asset]||'missing';
+}))).then(()=>{status.textContent='';requestAnimationFrame(draw);}).catch(()=>{status.textContent='The walk sheets could not load.';});
+</script>
+</html>
