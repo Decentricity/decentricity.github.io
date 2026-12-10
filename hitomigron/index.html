@@ -5,17 +5,18 @@
 <title>Hitomi &amp; Grön</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff9f2;color:#392d44;font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:100dvh}main{width:min(980px,100%);padding:clamp(14px,3vw,30px)}h1{font:italic 600 clamp(29px,6vw,58px) Georgia,serif;margin:0 0 12px;color:#422f4b}canvas{display:block;width:100%;height:clamp(220px,53dvh,515px);border-radius:24px;background:#f8f1df;border:1px solid #e7dcc8}section{display:flex;justify-content:space-between;gap:14px;padding:14px 4px 0}.control{display:grid;justify-items:center;gap:5px}.pad{width:clamp(75px,16vw,104px);aspect-ratio:1;border-radius:50%;border:1px solid #e3b9cb;background:#f9dce8;box-shadow:inset 0 3px 8px #71304c12;display:grid;place-items:center;touch-action:none;user-select:none;cursor:grab}.control:last-child .pad{background:#ebe0fa;border-color:#d5c2e9}.stick{width:49%;aspect-ratio:1;border-radius:50%;background:#fff9fd;box-shadow:0 3px 9px #49263e25;pointer-events:none}.keys{font-size:12px;color:#64576d}#status{margin:0;font-size:13px;align-self:center;text-align:center}
-</style>
+.zoom{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 0}.zoom button{border:1px solid #dfcde2;background:#fff5fb;color:inherit;border-radius:12px;padding:6px 12px;min-height:44px;font:inherit;cursor:pointer}.zoom input{width:min(40vw,220px);accent-color:#8d6095}.zoom output{min-width:4ch;font-variant-numeric:tabular-nums}</style>
 <main>
 <h1>Hitomi &amp; Grön</h1>
 <canvas aria-label="Garden playfield"></canvas>
+<div class="zoom" role="group" aria-label="Camera zoom"><button id="zoom-out" type="button" aria-label="Zoom out">−</button><input id="zoom" type="range" min="1" max="2.5" step=".01" value="1" aria-label="Camera zoom"><button id="zoom-in" type="button" aria-label="Zoom in">+</button><button type="button" id="zoom-reset" aria-label="Reset zoom"><output id="zoom-value" for="zoom">100%</output></button></div>
 <section aria-label="Character controls">
 <div class="control"><div id="left" class="pad" aria-label="Hitomi joystick"><div class="stick"></div></div><strong>Hitomi</strong><span class="keys">W A S D</span></div>
 <p id="status" role="status">Loading walk cycles…</p>
 <div class="control"><div id="right" class="pad" aria-label="Grön joystick"><div class="stick"></div></div><strong>Grön</strong><span class="keys">↑ ← ↓ →</span></div>
 </section>
 </main>
-<script src="hitomi.js?v=4"></script><script src="pig.js?v=4"></script>
+<script src="hitomi-hd.js"></script><script src="pig-hd.js"></script>
 <script>
 const canvas = document.querySelector('canvas');
 const ctx = canvas.getContext('2d');
@@ -48,6 +49,24 @@ for(const p of players) {
   addEventListener('blur',()=>{keys.clear();reset();});
 }
 const directions=[0,4,2,5,1,7,3,6];
+const zoomInput=document.querySelector('#zoom');
+const zoomValue=document.querySelector('#zoom-value');
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let zoom=1, focusX=.5, focusY=.5;
+function setZoom(value){
+  zoomInput.value=Math.max(1,Math.min(2.5,value));
+  zoomValue.textContent=Math.round(Number(zoomInput.value)*100)+'%';
+}
+zoomInput.addEventListener('input',()=>setZoom(Number(zoomInput.value)));
+document.querySelector('#zoom-out').onclick=()=>setZoom(Number(zoomInput.value)-.25);
+document.querySelector('#zoom-in').onclick=()=>setZoom(Number(zoomInput.value)+.25);
+document.querySelector('#zoom-reset').onclick=()=>setZoom(1);
+canvas.addEventListener('wheel',e=>{
+  if(e.ctrlKey||e.metaKey)return;
+  e.preventDefault();
+  const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?canvas.clientHeight:1);
+  setZoom(Number(zoomInput.value)*Math.exp(-delta*.0018));
+},{passive:false});
 let prior=0;
 function draw(now){
   const dt=Math.min(.05,(now-(prior||now))/1000);prior=now;
@@ -56,15 +75,26 @@ function draw(now){
   if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph;}
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,w,h);
+  ctx.imageSmoothingQuality="high";
   const gradient=ctx.createLinearGradient(0,0,w,h);gradient.addColorStop(0,'#f9edda');gradient.addColorStop(1,'#e8edda');
   ctx.fillStyle=gradient;ctx.fillRect(0,0,w,h);
+  const size=Math.min(120,Math.max(74,h*.3)), width=size;
+  const easing=reducedMotion.matches?1:1-Math.exp(-dt*14);
+  zoom+=(Number(zoomInput.value)-zoom)*easing;
+  focusX+=((players[0].x+players[1].x)/2-focusX)*easing;
+  focusY+=((players[0].y+players[1].y)/2-size*.45/h-focusY)*easing;
+  const edge=.5/zoom;
+  const cx=Math.min(1-edge,Math.max(edge,focusX))*w;
+  const cy=Math.min(1-edge,Math.max(edge,focusY))*h;
+  ctx.translate(w/2,h/2);
+  ctx.scale(zoom,zoom);
+  ctx.translate(-cx,-cy);
   for(let i=0;i<110;i++){
     const x=((i*137.508)%100)/100*w,y=((i*57.721)%100)/100*h;
     if(x>w*.13&&x<w*.87&&y>h*.22&&y<h*.82)continue;
     ctx.fillStyle=['#c3c797','#d69ab3','#e2c18d'][i%3];
     ctx.beginPath();ctx.ellipse(x,y,2+i%4,1+i%2,(i%7)*.5,0,Math.PI*2);ctx.fill();
   }
-  const size=Math.min(120,Math.max(74,h*.3)), width=size*128/160;
   for(const p of players) {
     const [left,right,up,down]=p.keys;
     const keyboardX=Number(keys.has(right))-Number(keys.has(left));
@@ -83,7 +113,7 @@ function draw(now){
   for(const p of [...players].sort((a,b)=>a.y-b.y)){
     const x=p.x*w,y=p.y*h;
     ctx.fillStyle='#66554418';ctx.beginPath();ctx.ellipse(x,y-3,width*.28,5,0,0,Math.PI*2);ctx.fill();
-    ctx.drawImage(p.image,Math.floor(p.phase)*128,p.row*160,128,160,x-width/2,y-size,width,size);
+    ctx.drawImage(p.image,Math.floor(p.phase)*160,p.row*160,160,160,x-width/2,y-size,width,size);
   }
   requestAnimationFrame(draw);
 }
