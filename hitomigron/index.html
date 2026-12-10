@@ -5,16 +5,24 @@
 <title>Hitomi &amp; Grön</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff9f2;color:#392d44;font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:100dvh}main{width:min(980px,100%);padding:clamp(14px,3vw,30px)}h1{font:italic 600 clamp(29px,6vw,58px) Georgia,serif;margin:0 0 12px;color:#422f4b}canvas{display:block;width:100%;height:clamp(220px,53dvh,515px);border-radius:24px;background:#f8f1df;border:1px solid #e7dcc8}section{display:flex;justify-content:space-between;gap:14px;padding:14px 4px 0}.control{display:grid;justify-items:center;gap:5px}.pad{width:clamp(75px,16vw,104px);aspect-ratio:1;border-radius:50%;border:1px solid #e3b9cb;background:#f9dce8;box-shadow:inset 0 3px 8px #71304c12;display:grid;place-items:center;touch-action:none;user-select:none;cursor:grab}.control:last-child .pad{background:#ebe0fa;border-color:#d5c2e9}.stick{width:49%;aspect-ratio:1;border-radius:50%;background:#fff9fd;box-shadow:0 3px 9px #49263e25;pointer-events:none}.keys{font-size:12px;color:#64576d}#status{margin:0;font-size:13px;align-self:center;text-align:center}
-.zoom{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 0}.zoom button{border:1px solid #dfcde2;background:#fff5fb;color:inherit;border-radius:12px;padding:6px 12px;min-height:44px;font:inherit;cursor:pointer}.zoom input{width:min(40vw,220px);accent-color:#8d6095}.zoom output{min-width:4ch;font-variant-numeric:tabular-nums}.mode{display:flex;justify-content:flex-end;gap:4px;margin:0 0 8px}.mode button{min-height:44px;padding:6px 15px;border:1px solid #dfcde2;border-radius:12px;background:#fff9fd;color:inherit;font:inherit;cursor:pointer}.mode button[aria-pressed="true"]{background:#ead9f2;border-color:#a57db1}</style>
+.zoom{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 0}.zoom button{border:1px solid #dfcde2;background:#fff5fb;color:inherit;border-radius:12px;padding:6px 12px;min-height:44px;font:inherit;cursor:pointer}.zoom input{width:min(40vw,220px);accent-color:#8d6095}.zoom output{min-width:4ch;font-variant-numeric:tabular-nums}.mode{display:flex;justify-content:flex-end;gap:4px;margin:0 0 8px}.mode button{min-height:44px;padding:6px 15px;border:1px solid #dfcde2;border-radius:12px;background:#fff9fd;color:inherit;font:inherit;cursor:pointer}.mode button[aria-pressed="true"]{background:#ead9f2;border-color:#a57db1}#timeline{display:block;margin-top:18px;padding:15px;border:1px solid #e7dce3;border-radius:18px;background:#fffafc}.transport,#key-editor{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.transport label,#key-editor label{font-size:13px}#timeline button,#timeline input[type=number],#timeline select{font:inherit;color:inherit;border:1px solid #dfcde2;border-radius:8px;background:#fff;padding:6px}#timeline input[type=number]{width:5.5em}#timeline button{cursor:pointer;min-height:34px}#timeline button:disabled{opacity:.5}#scrub{width:100%;margin:12px 0;accent-color:#8d6095}.track{display:grid;grid-template-columns:5.1em 1fr auto;align-items:center;gap:9px;margin-bottom:6px}.rail{margin:0 14px;height:34px;position:relative;background:linear-gradient(#e7dce3,#e7dce3) center/100% 2px no-repeat}.rail .diamond{position:absolute;top:0;transform:translateX(-50%);touch-action:none;min-width:28px;background:#fffafc!important;color:#795788!important}.rail .diamond[aria-pressed=true]{background:#ead9f2!important}.playhead{position:absolute;pointer-events:none;top:0;bottom:0;width:1px;background:#aa647e}#key-editor[hidden]{display:none}#key-editor{margin-block:10px}[hidden]{display:none!important}#timeline p{margin:8px 0 0}#camera-pad{background:#e4eddd;border-color:#bacbb1}</style>
 <main>
 <h1>Hitomi &amp; Grön</h1>
 <div class="mode" role="group" aria-label="Character style"><button type="button" id="adult-mode" aria-pressed="true">Adult</button><button type="button" id="chibi-mode" aria-pressed="false">Chibi</button></div>
 <canvas aria-label="Garden playfield"></canvas>
 <div class="zoom" role="group" aria-label="Camera zoom"><button id="zoom-out" type="button" aria-label="Zoom out">−</button><input id="zoom" type="range" min="1" max="2.5" step=".01" value="1" aria-label="Camera zoom"><button id="zoom-in" type="button" aria-label="Zoom in">+</button><button type="button" id="zoom-reset" aria-label="Reset zoom"><output id="zoom-value" for="zoom">100%</output></button></div>
-<section aria-label="Character controls">
+<section aria-label="Joystick controls">
 <div class="control"><div id="left" class="pad" aria-label="Hitomi joystick"><div class="stick"></div></div><strong>Hitomi</strong><span class="keys">W A S D</span></div>
-<p id="status" role="status">Loading walk cycles…</p>
+<div class="control"><div id="camera-pad" class="pad" aria-label="Camera pan joystick"><div class="stick"></div></div><strong>Camera</strong><span class="keys">J I K L</span></div>
 <div class="control"><div id="right" class="pad" aria-label="Grön joystick"><div class="stick"></div></div><strong>Grön</strong><span class="keys">↑ ← ↓ →</span></div>
+</section>
+<p id="status" role="status">Loading walk cycles…</p>
+<section id="timeline" aria-label="Animation timeline">
+<div class="transport"><button id="play" type="button">Play</button><button id="example" type="button">Load example</button><label>Time <input id="time" type="number" min="0" max="10" step=".01" value="0"> s</label><label>Length <input id="duration" type="number" min="1" max="120" step=".1" value="10"> s</label></div>
+<input id="scrub" type="range" min="0" max="10" step=".01" value="0" aria-label="Timeline playhead">
+<div id="tracks"></div>
+<div id="key-editor" hidden><strong id="key-label"></strong><label>Key time <input id="key-time" type="number" min="0" step=".01"> s</label><label>Until next key <select id="key-mode"></select></label><button id="delete-key" type="button">Delete key</button></div>
+<p class="keys">Scrub to a time, pose with the joysticks, then add a key on that track. Tap a diamond to edit it or drag it to retime.</p>
 </section>
 </main>
 <script src="hitomi-hd.js"></script><script src="pig-hd.js"></script>
@@ -29,10 +37,11 @@ const players = [
   {asset:'hitomi', pad:'left', keys:['KeyA','KeyD','KeyW','KeyS'], x:.34, y:.59},
   {asset:'pig', pad:'right', keys:['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'], x:.66, y:.59}
 ];
-const controls = new Set(players.flatMap(p => p.keys));
-addEventListener('keydown', e => { if(controls.has(e.code)){e.preventDefault();keys.add(e.code);} });
+const camera={pad:'camera-pad',keys:['KeyJ','KeyL','KeyI','KeyK'],x:.5,y:.5};
+const controls=new Set([...players,camera].flatMap(p=>p.keys));
+addEventListener('keydown', e => { if(controls.has(e.code)&&!e.target?.closest?.("input,select,textarea,[contenteditable]")){e.preventDefault();keys.add(e.code);} });
 addEventListener('keyup', e => keys.delete(e.code));
-for(const p of players) {
+for(const p of [...players,camera]) {
   Object.assign(p,{dx:0,dy:0,row:2,phase:0,idlePhase:0,walking:false,pointer:null,image:new Image(),idleImage:new Image(),chibiImage:new Image()});
   const pad = document.getElementById(p.pad);
   const stick = pad.firstElementChild;
@@ -55,7 +64,7 @@ const directions=[0,4,2,5,1,7,3,6];
 const zoomInput=document.querySelector('#zoom');
 const zoomValue=document.querySelector('#zoom-value');
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
-let zoom=1, focusX=.5, focusY=.5;
+let zoom=1;
 function setZoom(value){
   zoomInput.value=Math.max(1,Math.min(2.5,value));
   zoomValue.textContent=Math.round(Number(zoomInput.value)*100)+'%';
@@ -80,9 +89,241 @@ function setCharacterMode(chibi){
 }
 adultButton.onclick=()=>setCharacterMode(false);
 chibiButton.onclick=()=>setCharacterMode(true);
+const $=id=>document.getElementById(id);
+const tracks=[
+  {label:'Hitomi',actor:players[0],modes:[['walk','Walk'],['hold','Hold']],keys:[]},
+  {label:'Grön',actor:players[1],modes:[['walk','Walk'],['hold','Hold']],keys:[]},
+  {label:'Camera',actor:camera,modes:[['pan','Pan'],['hold','Hold'],['hitomi-x','Follow Hitomi (X only)'],['hitomi-xy','Follow Hitomi (X/Y)'],['pig-x','Follow Grön (X only)'],['pig-xy','Follow Grön (X/Y)']],keys:[]}
+];
+for(const track of tracks)track.origin={x:track.actor.x,y:track.actor.y,row:2};
+let time=0,duration=10,playing=false,selected=null;
+const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+const tick=t=>Math.round(clamp(t,0,duration)*100)/100;
+const lerp=(a,b,f)=>a+(b-a)*f;
+function facing(dx,dy,w,h){
+  return directions[(Math.round(Math.atan2(dy*h,dx*w)/(Math.PI/4))+8)%8];
+}
+function segment(track,t){
+  const index=track.keys.findIndex(k=>k.t>t+1e-8);
+  const next=index<0?null:track.keys[index];
+  return {key:index===0?null:track.keys[index<0?track.keys.length-1:index-1],next};
+}
+function sampleActor(track,t,w,h){
+  const {key,next}=segment(track,t);
+  if(!key)return {...(next||track.origin),walking:false,phase:0};
+  const dx=next?next.x-key.x:0,dy=next?next.y-key.y:0;
+  const distance=Math.hypot(dx*w,dy*h);
+  if(key.mode==='walk'&&next&&distance>.01){
+    const progress=clamp((t-key.t)/(next.t-key.t),0,1);
+    return {x:lerp(key.x,next.x,progress),y:lerp(key.y,next.y,progress),row:facing(dx,dy,w,h),walking:true,phase:(progress*distance*11/135)%8};
+  }
+  const previous=track.keys[track.keys.indexOf(key)-1];
+  const arrived=previous?.mode==='walk'&&Math.hypot(key.x-previous.x,key.y-previous.y)>1e-6;
+  return {x:key.x,y:key.y,row:arrived?facing(key.x-previous.x,key.y-previous.y,w,h):key.row,walking:false,phase:0};
+}
+function sampleCamera(t,w,h){
+  const track=tracks[2], {key,next}=segment(track,t);
+  if(!key)return next||track.origin;
+  if(key.mode==='pan'&&next){
+    const f=clamp((t-key.t)/(next.t-key.t),0,1);
+    return {x:lerp(key.x,next.x,f),y:lerp(key.y,next.y,f)};
+  }
+  const [target,axis]=key.mode.split('-');
+  if(axis){
+    const follow=tracks[target==='hitomi'?0:1];
+    const from=sampleActor(follow,key.t,w,h),to=sampleActor(follow,t,w,h);
+    return {x:key.x+to.x-from.x,y:key.y+(axis==='xy'?to.y-from.y:0)};
+  }
+  return key;
+}
+function applyScene(t,w,h){
+  const idlePhase=reducedMotion.matches?0:(t*3)%4;
+  for(const track of tracks.slice(0,2)){
+    Object.assign(track.actor,sampleActor(track,t,w,h),{idlePhase});
+  }
+  const pose=sampleCamera(t,w,h);
+  camera.x=pose.x;
+  camera.y=pose.y;
+}
+function updateTransport(){
+  $('scrub').value=time;
+  if(document.activeElement!==$('time')||playing)$('time').value=time.toFixed(2);
+  $('play').textContent=playing?'Pause':'Play';
+  for(const track of tracks)track.playhead.style.left=(100*time/duration)+'%';
+}
+function seek(value){
+  playing=false;
+  time=tick(value);
+  applyScene(time,canvas.clientWidth,canvas.clientHeight);
+  updateTransport();
+}
+function selectKey(track,key){
+  selected={track,key};
+  $('key-editor').hidden=false;
+  $('key-label').textContent=track.label;
+  $('key-time').value=key.t.toFixed(2);
+  $('key-time').max=duration;
+  $('key-mode').replaceChildren(...track.modes.map(([value,label])=>new Option(label,value)));
+  $('key-mode').value=key.mode;
+}
+function renderTracks(){
+  for(const track of tracks){
+    track.rail.replaceChildren(track.playhead);
+    for(const key of track.keys){
+      const marker=document.createElement('button');
+      marker.type='button';
+      marker.className='diamond';
+      marker.textContent='◆';
+      marker.style.left=(100*key.t/duration)+'%';
+      marker.setAttribute('aria-label',track.label+' key at '+key.t+' seconds');
+      marker.setAttribute('aria-pressed',String(selected?.key===key));
+      let drag=null;
+      marker.addEventListener('pointerdown',e=>{
+        drag={x:e.clientX,t:key.t};
+        marker.setPointerCapture(e.pointerId);
+      });
+      marker.addEventListener('pointermove',e=>{
+        if(!drag||Math.abs(e.clientX-drag.x)<4&&!drag.moved)return;
+        drag.moved=true;
+        drag.t=tick((e.clientX-track.rail.getBoundingClientRect().left)/track.rail.clientWidth*duration);
+        marker.style.left=(100*drag.t/duration)+'%';
+      });
+      marker.addEventListener('pointerup',()=>{
+        if(drag?.moved){const t=drag.t;drag=null;retime(track,key,t);}
+        else drag=null;
+      });
+      marker.addEventListener('pointercancel',()=>{drag=null;marker.style.left=(100*key.t/duration)+'%';});
+      marker.onclick=()=>{selectKey(track,key);seek(key.t);for(const item of document.querySelectorAll('.diamond'))item.setAttribute('aria-pressed',String(item===marker));};
+      track.rail.append(marker);
+    }
+  }
+  updateTransport();
+}
+function retime(track,key,value){
+  const t=tick(value);
+  if(track.keys.some(other=>other!==key&&other.t===t)){
+    $('key-time').setCustomValidity('A key already exists at this time.');
+    $('key-time').reportValidity();
+  }else{
+    $('key-time').setCustomValidity('');
+    key.t=t;
+    track.keys.sort((a,b)=>a.t-b.t);
+  }
+  selectKey(track,key);
+  seek(key.t);
+  renderTracks();
+}
+function addKey(track){
+  playing=false;
+  const t=tick(time);
+  const {x,y,row}=track.actor;
+  let key=track.keys.find(k=>k.t===t);
+  if(key)Object.assign(key,{x,y,row});
+  else{
+    key={t,x,y,row,mode:track.modes[0][0]};
+    track.keys.push(key);
+    track.keys.sort((a,b)=>a.t-b.t);
+  }
+  selectKey(track,key);
+  renderTracks();
+}
+for(const track of tracks){
+  const lane=document.createElement('div');
+  lane.className='track';
+  const name=document.createElement('strong');
+  name.textContent=track.label;
+  track.rail=document.createElement('div');
+  track.rail.className='rail';
+  track.playhead=document.createElement('span');
+  track.playhead.className='playhead';
+  const add=document.createElement('button');
+  add.type='button';
+  add.textContent='+ Keyframe';
+  add.setAttribute('aria-label','Add '+track.label+' keyframe');
+  add.onclick=()=>addKey(track);
+  lane.append(name,track.rail,add);
+  $('tracks').append(lane);
+}
+$('play').onclick=()=>{
+  if(playing){playing=false;for(const p of players){p.walking=false;p.phase=0;}updateTransport();return;}
+  if(time>=duration)time=0;
+  applyScene(time,canvas.clientWidth,canvas.clientHeight);
+  playing=true;
+  updateTransport();
+};
+$('scrub').oninput=e=>seek(Number(e.target.value));
+$('time').onchange=e=>seek(e.target.valueAsNumber||0);
+$('duration').onchange=e=>{
+  const last=Math.max(1,...tracks.flatMap(track=>track.keys.map(k=>k.t)));
+  duration=clamp(e.target.valueAsNumber||duration,last,120);
+  e.target.value=duration;
+  $('scrub').max=$('time').max=$('key-time').max=duration;
+  seek(time);
+  renderTracks();
+};
+$('key-time').oninput=()=>$('key-time').setCustomValidity('');
+$('key-time').onchange=e=>{if(selected&&Number.isFinite(e.target.valueAsNumber))retime(selected.track,selected.key,e.target.valueAsNumber);};
+$('key-mode').onchange=e=>{if(selected){selected.key.mode=e.target.value;seek(time);}};
+$('delete-key').onclick=()=>{
+  if(!selected)return;
+  const {track,key}=selected;
+  track.keys.splice(track.keys.indexOf(key),1);
+  selected=null;
+  $('key-editor').hidden=true;
+  seek(time);
+  renderTracks();
+};
+$('example').onclick=()=>{
+  if(tracks.some(track=>track.keys.length)&&!confirm('Replace the current keyframes with the example?'))return;
+  tracks[0].keys=[{t:0,x:.25,y:.62,row:0,mode:'walk'},{t:7,x:.78,y:.62,row:0,mode:'hold'}];
+  tracks[1].keys=[{t:3,x:.68,y:.72,row:2,mode:'walk'},{t:5,x:.48,y:.76,row:1,mode:'hold'}];
+  tracks[2].keys=[{t:0,x:.34,y:.5,mode:'hitomi-x'},{t:7,x:.87,y:.5,mode:'hold'}];
+  selected=null;
+  $('key-editor').hidden=true;
+  if(duration<7){$('duration').value=7;$('duration').onchange({target:$('duration')});}
+  setZoom(1.25);
+  seek(0);
+  renderTracks();
+};
+function vector(actor){
+  const [left,right,up,down]=actor.keys;
+  const x=Number(keys.has(right))-Number(keys.has(left));
+  const y=Number(keys.has(down))-Number(keys.has(up));
+  return x||y?[x,y]:[actor.dx,actor.dy];
+}
+function updateScene(dt,w,h,size){
+  if(playing){
+    time=Math.min(duration,time+dt);
+    applyScene(time,w,h);
+    if(time===duration)playing=false;
+    updateTransport();
+    return;
+  }
+  for(const p of players){
+    const [vx,vy]=vector(p), mag=Math.hypot(vx,vy);
+    p.walking=mag>.15;
+    if(p.walking){
+      p.x=clamp(p.x+vx*135*dt/Math.max(1,mag)/w,size/2/w,1-size/2/w);
+      p.y=clamp(p.y+vy*135*dt/Math.max(1,mag)/h,(size+8)/h,1-8/h);
+      p.row=facing(vx/w,vy/h,w,h);
+      p.phase=(p.phase+dt*11*Math.min(1,mag))%8;
+      p.idlePhase=0;
+    }else{
+      p.phase=0;
+      p.idlePhase=reducedMotion.matches?0:(p.idlePhase+dt*3)%4;
+    }
+  }
+  const [x,y]=vector(camera),mag=Math.hypot(x,y);
+  if(mag>.15){
+    camera.x=clamp(camera.x+x*220*dt/w/zoom/Math.max(1,mag),0,1);
+    camera.y=clamp(camera.y+y*220*dt/h/zoom/Math.max(1,mag),0,1);
+  }
+}
+renderTracks();
 let prior=0;
 function draw(now){
-  const dt=Math.min(.05,(now-(prior||now))/1000);prior=now;
+  const elapsed=Math.max(0,(now-(prior||now))/1000);prior=now;
+  const dt=playing?Math.min(.25,elapsed):Math.min(.05,elapsed);
   const w=canvas.clientWidth,h=canvas.clientHeight,dpr=devicePixelRatio||1;
   const pw=Math.round(w*dpr),ph=Math.round(h*dpr);
   if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph;}
@@ -94,11 +335,9 @@ function draw(now){
   const size=Math.min(120,Math.max(74,h*.3)), width=size;
   const easing=reducedMotion.matches?1:1-Math.exp(-dt*14);
   zoom+=(Number(zoomInput.value)-zoom)*easing;
-  focusX+=((players[0].x+players[1].x)/2-focusX)*easing;
-  focusY+=((players[0].y+players[1].y)/2-size*.45/h-focusY)*easing;
-  const edge=.5/zoom;
-  const cx=Math.min(1-edge,Math.max(edge,focusX))*w;
-  const cy=Math.min(1-edge,Math.max(edge,focusY))*h;
+  updateScene(dt,w,h,size);
+  const cx=camera.x*w;
+  const cy=camera.y*h;
   ctx.translate(w/2,h/2);
   ctx.scale(zoom,zoom);
   ctx.translate(-cx,-cy);
@@ -107,26 +346,6 @@ function draw(now){
     if(x>w*.13&&x<w*.87&&y>h*.22&&y<h*.82)continue;
     ctx.fillStyle=['#c3c797','#d69ab3','#e2c18d'][i%3];
     ctx.beginPath();ctx.ellipse(x,y,2+i%4,1+i%2,(i%7)*.5,0,Math.PI*2);ctx.fill();
-  }
-  for(const p of players) {
-    const [left,right,up,down]=p.keys;
-    const keyboardX=Number(keys.has(right))-Number(keys.has(left));
-    const keyboardY=Number(keys.has(down))-Number(keys.has(up));
-    let vx=keyboardX||keyboardY?keyboardX:p.dx,vy=keyboardX||keyboardY?keyboardY:p.dy;
-    const mag=Math.hypot(vx,vy);
-    p.walking=mag>.15;
-    if(p.walking){
-      p.idlePhase=0;
-      vx/=Math.max(1,mag);vy/=Math.max(1,mag);
-      p.row=directions[(Math.round(Math.atan2(vy,vx)/(Math.PI/4))+8)%8];
-      p.x+=vx*135*dt/w;p.y+=vy*135*dt/h;
-      p.phase=(p.phase+dt*11*Math.min(1,mag))%8;
-    }else{
-      p.phase=0;
-      p.idlePhase=reducedMotion.matches?0:(p.idlePhase+dt*3)%4;
-    }
-    p.x=Math.min(1-width/2/w,Math.max(width/2/w,p.x));
-    p.y=Math.min(1-8/h,Math.max((size+8)/h,p.y));
   }
   for(const p of [...players].sort((a,b)=>a.y-b.y)){
     const x=p.x*w,y=p.y*h;
