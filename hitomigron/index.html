@@ -5,9 +5,10 @@
 <title>Hitomi &amp; Grön</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff9f2;color:#392d44;font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:100dvh}main{width:min(980px,100%);padding:clamp(14px,3vw,30px)}h1{font:italic 600 clamp(29px,6vw,58px) Georgia,serif;margin:0 0 12px;color:#422f4b}canvas{display:block;width:100%;height:clamp(220px,53dvh,515px);border-radius:24px;background:#f8f1df;border:1px solid #e7dcc8}section{display:flex;justify-content:space-between;gap:14px;padding:14px 4px 0}.control{display:grid;justify-items:center;gap:5px}.pad{width:clamp(75px,16vw,104px);aspect-ratio:1;border-radius:50%;border:1px solid #e3b9cb;background:#f9dce8;box-shadow:inset 0 3px 8px #71304c12;display:grid;place-items:center;touch-action:none;user-select:none;cursor:grab}.control:last-child .pad{background:#ebe0fa;border-color:#d5c2e9}.stick{width:49%;aspect-ratio:1;border-radius:50%;background:#fff9fd;box-shadow:0 3px 9px #49263e25;pointer-events:none}.keys{font-size:12px;color:#64576d}#status{margin:0;font-size:13px;align-self:center;text-align:center}
-.zoom{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 0}.zoom button{border:1px solid #dfcde2;background:#fff5fb;color:inherit;border-radius:12px;padding:6px 12px;min-height:44px;font:inherit;cursor:pointer}.zoom input{width:min(40vw,220px);accent-color:#8d6095}.zoom output{min-width:4ch;font-variant-numeric:tabular-nums}</style>
+.zoom{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 0}.zoom button{border:1px solid #dfcde2;background:#fff5fb;color:inherit;border-radius:12px;padding:6px 12px;min-height:44px;font:inherit;cursor:pointer}.zoom input{width:min(40vw,220px);accent-color:#8d6095}.zoom output{min-width:4ch;font-variant-numeric:tabular-nums}.mode{display:flex;justify-content:flex-end;gap:4px;margin:0 0 8px}.mode button{min-height:44px;padding:6px 15px;border:1px solid #dfcde2;border-radius:12px;background:#fff9fd;color:inherit;font:inherit;cursor:pointer}.mode button[aria-pressed="true"]{background:#ead9f2;border-color:#a57db1}</style>
 <main>
 <h1>Hitomi &amp; Grön</h1>
+<div class="mode" role="group" aria-label="Character style"><button type="button" id="adult-mode" aria-pressed="true">Adult</button><button type="button" id="chibi-mode" aria-pressed="false">Chibi</button></div>
 <canvas aria-label="Garden playfield"></canvas>
 <div class="zoom" role="group" aria-label="Camera zoom"><button id="zoom-out" type="button" aria-label="Zoom out">−</button><input id="zoom" type="range" min="1" max="2.5" step=".01" value="1" aria-label="Camera zoom"><button id="zoom-in" type="button" aria-label="Zoom in">+</button><button type="button" id="zoom-reset" aria-label="Reset zoom"><output id="zoom-value" for="zoom">100%</output></button></div>
 <section aria-label="Character controls">
@@ -18,6 +19,7 @@
 </main>
 <script src="hitomi-hd.js"></script><script src="pig-hd.js"></script>
 <script src="hitomi-idle.js"></script><script src="pig-idle.js"></script>
+<script src="hitomi-chibi.js"></script><script src="pig-chibi.js"></script>
 <script>
 const canvas = document.querySelector('canvas');
 const ctx = canvas.getContext('2d');
@@ -31,7 +33,7 @@ const controls = new Set(players.flatMap(p => p.keys));
 addEventListener('keydown', e => { if(controls.has(e.code)){e.preventDefault();keys.add(e.code);} });
 addEventListener('keyup', e => keys.delete(e.code));
 for(const p of players) {
-  Object.assign(p,{dx:0,dy:0,row:2,phase:0,idlePhase:0,walking:false,pointer:null,image:new Image(),idleImage:new Image()});
+  Object.assign(p,{dx:0,dy:0,row:2,phase:0,idlePhase:0,walking:false,pointer:null,image:new Image(),idleImage:new Image(),chibiImage:new Image()});
   const pad = document.getElementById(p.pad);
   const stick = pad.firstElementChild;
   const reset = () => {p.pointer=null;p.dx=0;p.dy=0;stick.style.transform='';};
@@ -68,6 +70,16 @@ canvas.addEventListener('wheel',e=>{
   const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?canvas.clientHeight:1);
   setZoom(Number(zoomInput.value)*Math.exp(-delta*.0018));
 },{passive:false});
+const adultButton=document.querySelector('#adult-mode');
+const chibiButton=document.querySelector('#chibi-mode');
+let chibiMode=false;
+function setCharacterMode(chibi){
+  chibiMode=chibi;
+  adultButton.setAttribute('aria-pressed',String(!chibi));
+  chibiButton.setAttribute('aria-pressed',String(chibi));
+}
+adultButton.onclick=()=>setCharacterMode(false);
+chibiButton.onclick=()=>setCharacterMode(true);
 let prior=0;
 function draw(now){
   const dt=Math.min(.05,(now-(prior||now))/1000);prior=now;
@@ -120,9 +132,11 @@ function draw(now){
     const x=p.x*w,y=p.y*h;
     ctx.fillStyle='#66554418';ctx.beginPath();ctx.ellipse(x,y-3,width*.28,5,0,0,Math.PI*2);ctx.fill();
     const still=!p.walking;
-    const sheet=still?p.idleImage:p.image;
-    const frame=Math.floor(still?p.idlePhase:p.phase);
-    ctx.drawImage(sheet,frame*160,p.row*160,160,160,x-width/2,y-size,width,size);
+    const sheet=chibiMode?p.chibiImage:still?p.idleImage:p.image;
+    const frame=Math.floor(still?(chibiMode?0:p.idlePhase):p.phase);
+    const breathing=chibiMode&&still&&!reducedMotion.matches ? 1+.015*(1-Math.cos(p.idlePhase*Math.PI/2)) : 1;
+    const height=size*breathing;
+    ctx.drawImage(sheet,frame*160,p.row*160,160,160,x-width/2,y-height,width,height);
   }
   requestAnimationFrame(draw);
 }
@@ -135,7 +149,8 @@ function loadSprite(image, key){
 }
 Promise.all(players.flatMap(p=>[
   loadSprite(p.image,p.asset),
-  loadSprite(p.idleImage,p.asset+'Idle')
+  loadSprite(p.idleImage,p.asset+'Idle'),
+  loadSprite(p.chibiImage,p.asset+'Chibi')
 ])).then(()=>{status.textContent='';requestAnimationFrame(draw);}).catch(()=>{status.textContent='The walk sheets could not load.';});
 </script>
 </html>
