@@ -103,6 +103,7 @@ async function importProject(file){
     if(typeof c.data!=='string'||!/^data:[^,]*;base64,/.test(c.data))throw Error('Invalid embedded recording.');
     return decodeVoice(await (await fetch(c.data)).blob(),c.speaker,c.t,p.scene.duration);
   }));
+  await prepareProps(p.scene);
   loadScene(p.scene,decoded);
 }
 function setupPerformance(){

@@ -27,7 +27,7 @@ Send compact presets with query switches. Use `#scene=` followed by URL-encoded 
 | `scene` | Version 1 scene JSON. Takes precedence over `example`. |
 | `example` | `1` loads the built-in example. |
 | `duration` | Seconds, 0.10–120. Preserves retained times. |
-| `trim` | `1` permits removing keys or marks beyond a shortened duration. |
+| `trim` | `1` permits removing keys, props, jumps, recordings or marks beyond a shortened duration. |
 | `mode` | `adult` or `chibi`. |
 | `t` | Playhead time in seconds. |
 | `zoom` | Zoom multiplier, 1–3.5. Applied after seeking. Playing a keyed camera uses its saved zoom. |
@@ -85,7 +85,7 @@ Wait until `window.HitomiGron` exists and the page fires `hitomigron:ready` afte
 | `setPose(track, pose)` | Change one track's current preview. Omitted pose fields retain their current values. |
 | `setKeyframe(track, key)` | Insert or replace one complete key on one track and seek to it. |
 | `deleteKeyframe(track, t)` | Remove that track's key at that time. Returns whether one was removed. |
-| `setDuration(seconds, {trim:false})` | Resize without retiming. Throws if trimming would remove keys or marks unless `trim:true` is supplied. |
+| `setDuration(seconds, {trim:false})` | Resize without retiming. Throws if trimming would remove keys, props, jumps, recordings or marks unless `trim:true` is supplied. |
 | `markFrame(t?)`, `unmarkFrame(t)` | Add or remove a storyboard mark. Defaults to the current playhead and renders the timeline pose at that time. |
 | `exportFrame(t?)` | Returns a PNG Blob promise. Omit time to capture the current viewport and preview pose. |
 | `exportStoryboard()` | Returns a PNG Blob promise of the marked frames in time order. |
@@ -108,3 +108,27 @@ Open **Voice & jumps**, choose the speaker and scrub to the insertion time. Reco
 - `await exportProject()` returns a JSON Blob. `await importProject(blob)` restores its scene and embedded audio. Use these methods on `window.HitomiGron`.
 - Preview and MP4 mix clips from their timeline times and cut playback at the scene end. The MP4 uses a supported browser audio encoder or real-time MP4 recorder. Test audio on the target player. PNGs and storyboard frames include the jump and speaking pose at the sampled time.
 - Close-ups use sharpened 640-pixel upscales of intact approved sprite cells for both styles. These preserve the original pose alignment. Zoom remains 100–350%.
+
+## Props
+
+Use **+ Add prop** or upload a transparent PNG. Drag a prop on the canvas. Editing the controls creates or replaces a key on the selected prop at the playhead. Select the prop by name to recover hidden or overlapping objects. Use **+ Prop key** to hold a starting pose before a change. Tap a diamond to seek, drag to retime. Each instance has its own collapsible track. Duplicate copies the animation with a small offset. Removing the last key removes that instance.
+
+The following methods belong to `window.HitomiGron`.
+
+- `propCatalog` maps IDs to labels. IDs are `toast`, `loaf`, `pizza`, `slice`, `bag`, `stool`, `skateboard`, `umbrella`, `pink-umbrella`, `laptop`, `guitar`, `rod`, `float`, `microphone`, `radio`, `watering-can`, `daisy`, `cup`, `book`, `gift`.
+- `addProp(asset,options={})` returns a new instance ID. Initial key defaults to the playhead and camera center. `await uploadProp(pngFile,options)` accepts a PNG File. Use a project file to share scenes with embedded PNGs, which can exceed URL limits.
+- `setPropKeyframe(id,{t,...fields})` samples that time and replaces the supplied fields. Use `deletePropKeyframe(id,t)` or `removeProp(id)` to delete a key or instance.
+- `attachProp(id,actor,anchor='rightHand',t,dx=0,dy=0)` snaps to a character. Actor is `hitomi` or `pig`. Anchors are `leftHand`, `rightHand`, `head`, `back`, `body`, `feet`. `detachProp(id,t)` samples the timeline at release and stores the world position. Both default to the playhead. Key the character's position before attaching. Check hand placement on turns and use offsets to align a handle. Scrub across pickup and release and check playback at the intended viewport.
+- Version 1 JSON accepts a top-level `props` array of `{id,asset,keys}`. Use distinct string IDs and at least one full key per instance. For custom PNG data URLs call `await prepareProps(scene)` before `loadScene(scene)`. Project import and URL startup handle this automatically.
+- Each key has `t` in seconds. The prop first appears at its earliest key. Numeric defaults are `x:0.5,y:0.5` (normalized scene center), `scale:0.48` (longest edge in sprite cells, 0.01–10), `rotation:0` (clockwise degrees), `opacity:1` (0–1), `dx:0,dy:0` (attachment offsets in sprite cells, right and down positive). Other defaults are `visible:true,flipX:false,flipY:false,actor:null,anchor:"rightHand",layer:"front",mode:"linear"`. Use `layer:"behind"` for background props. Linear keys interpolate size, angle, opacity and coordinates in a shared coordinate system. Switches and attachments change at the key. Use `mode:"hold"` for a step. Trimming discards keys past the new end.
+- Frame, storyboard and MP4 exports include props. Mark frames after staging the props. Scene URLs preserve the prop tracks.
+
+Example for an existing scene at least five seconds long with Hitomi keyed:
+
+```js
+const api = window.HitomiGron;
+const guitar = api.addProp('guitar', {t:0, x:0.35, y:0.65});
+api.attachProp(guitar, 'hitomi', 'rightHand', 2);
+api.setPropKeyframe(guitar, {t:3, rotation:25, dx:0.05});
+api.detachProp(guitar, 5);
+```
