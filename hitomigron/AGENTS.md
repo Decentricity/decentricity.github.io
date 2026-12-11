@@ -6,6 +6,10 @@ Use the [sequencer](https://decentricity.github.io/hitomigron/) to stage Hitomi,
 
 Update this **AGENTS.md in the same change as every app update**. Review the URL switches, scene schema, page API, UI workflow, export behavior, and examples against the shipped app. Keep the page's copyable agent prompt linked to this file. Treat the live version of this document as the reference for agents operating the deployed app.
 
+## Voice preference
+
+Unless the user has already specified their preference, ask once whether they want voices or a silent scene. If they want voices, use any supplied clips or request an MP3 or WAV. Ask who speaks and when only if unclear. Use only user-supplied audio or a recording the user explicitly agrees to make. Never generate or substitute audio. Offer recording only if the current session can capture the user's actual microphone. A record button, a simulated microphone, or a remote browser alone does not establish access. If access is unavailable or uncertain, request a file.
+
 ## Start here
 
 1. Read the live version of this file before operating the page. Use the URL switches, JSON fields, mode values, and API methods exactly as documented. Use the canonical spelling and casing. Avoid guessing or inventing switches, fields, enum values, or methods. When the requested operation has no documented URL switch, use the documented page API or on-page controls.
