@@ -615,8 +615,9 @@ function readPose(data,id){
 function readKey(data,id,length){
   const track=trackFor(id);
   const t=Math.min(length,Math.round(validNumber(data.t,0,length,'Key time')*100)/100);
-  const mode=data.mode??track.modes[0][0];
-  if(!track.modes.some(([value])=>value===mode))throw Error('Invalid mode for '+id+'.');
+  const requestedMode=data.mode??track.modes[0][0];
+  const mode=id==='camera'&&requestedMode==='linear'?'pan':requestedMode;
+  if(!track.modes.some(([value])=>value===mode))throw Error('Invalid '+id+' mode '+JSON.stringify(requestedMode)+'. Use '+track.modes.map(([value])=>value).join(', ')+'.');
   return {t,...readPose(data,id),mode};
 }
 function getScene(){
