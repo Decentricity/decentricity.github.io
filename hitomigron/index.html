@@ -10,7 +10,7 @@
 <h1>Hitomi &amp; Grön</h1>
 <div class="mode" role="group" aria-label="Character style"><button type="button" id="adult-mode" aria-pressed="true">Adult</button><button type="button" id="chibi-mode" aria-pressed="false">Chibi</button></div>
 <canvas aria-label="Garden playfield"></canvas>
-<div class="zoom" role="group" aria-label="Camera zoom"><button id="zoom-out" type="button" aria-label="Zoom out">−</button><input id="zoom" type="range" min="1" max="2.5" step=".01" value="1" aria-label="Camera zoom"><button id="zoom-in" type="button" aria-label="Zoom in">+</button><button type="button" id="zoom-reset" aria-label="Reset zoom"><output id="zoom-value" for="zoom">100%</output></button></div>
+<div class="zoom" role="group" aria-label="Camera zoom"><button id="zoom-out" type="button" aria-label="Zoom out">−</button><input id="zoom" type="range" min="1" max="3.5" step=".01" value="1" aria-label="Camera zoom"><button id="zoom-in" type="button" aria-label="Zoom in">+</button><button type="button" id="zoom-reset" aria-label="Reset zoom"><output id="zoom-value" for="zoom">100%</output></button></div>
 <section aria-label="Joystick controls">
 <div class="control"><div id="left" class="pad" aria-label="Hitomi joystick"><div class="stick"></div></div><strong>Hitomi</strong><span class="keys">W A S D</span></div>
 <div class="control"><div id="camera-pad" class="pad" aria-label="Camera pan joystick"><div class="stick"></div></div><strong>Camera</strong><span class="keys">J I K L</span></div>
@@ -21,7 +21,7 @@
 <div class="transport"><button id="play" type="button">Play</button><button id="example" type="button">Load example</button><label>Time <input id="time" type="number" min="0" max="10" step=".01" value="0"> s</label><label>Length <input id="duration" type="number" min="1" max="120" step=".1" value="10"> s</label></div>
 <input id="scrub" type="range" min="0" max="10" step=".01" value="0" aria-label="Timeline playhead">
 <div id="tracks"></div>
-<div id="key-editor" hidden><strong id="key-label"></strong><label>Key time <input id="key-time" type="number" min="0" step=".01"> s</label><label>Until next key <select id="key-mode"></select></label><button id="delete-key" type="button">Delete key</button></div>
+<div id="key-editor" hidden><strong id="key-label"></strong><label>Key time <input id="key-time" type="number" min="0" step=".01"> s</label><label>Until next key <select id="key-mode"></select></label><label id="key-zoom-label" hidden>Zoom <input id="key-zoom" type="number" min="100" max="350" step="1"> %</label><button id="delete-key" type="button">Delete key</button></div>
 <p class="keys">Scrub to a time, pose with the joysticks, then add a key on that track. Tap a diamond to edit it or drag it to retime.</p>
 </section>
 </main>
@@ -66,7 +66,7 @@ const zoomValue=document.querySelector('#zoom-value');
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let zoom=1;
 function setZoom(value){
-  zoomInput.value=Math.max(1,Math.min(2.5,value));
+  zoomInput.value=Math.max(1,Math.min(3.5,value));
   zoomValue.textContent=Math.round(Number(zoomInput.value)*100)+'%';
 }
 zoomInput.addEventListener('input',()=>setZoom(Number(zoomInput.value)));
@@ -124,15 +124,17 @@ function sampleActor(track,t,w,h){
 function sampleCamera(t,w,h){
   const track=tracks[2], {key,next}=segment(track,t);
   if(!key)return next||track.origin;
+  const progress=next?clamp((t-key.t)/(next.t-key.t),0,1):0;
+  const magnification=key.zoom??1;
+  const animatedZoom=next&&key.mode!=='hold'?lerp(magnification,next.zoom??1,progress):magnification;
   if(key.mode==='pan'&&next){
-    const f=clamp((t-key.t)/(next.t-key.t),0,1);
-    return {x:lerp(key.x,next.x,f),y:lerp(key.y,next.y,f)};
+    return {x:lerp(key.x,next.x,progress),y:lerp(key.y,next.y,progress),zoom:animatedZoom};
   }
   const [target,axis]=key.mode.split('-');
   if(axis){
     const follow=tracks[target==='hitomi'?0:1];
     const from=sampleActor(follow,key.t,w,h),to=sampleActor(follow,t,w,h);
-    return {x:key.x+to.x-from.x,y:key.y+(axis==='xy'?to.y-from.y:0)};
+    return {x:key.x+to.x-from.x,y:key.y+(axis==='xy'?to.y-from.y:0),zoom:animatedZoom};
   }
   return key;
 }
@@ -144,6 +146,10 @@ function applyScene(t,w,h){
   const pose=sampleCamera(t,w,h);
   camera.x=pose.x;
   camera.y=pose.y;
+  if(tracks[2].keys.length){
+    zoom=pose.zoom??1;
+    setZoom(zoom);
+  }
 }
 function updateTransport(){
   $('scrub').value=time;
@@ -165,6 +171,8 @@ function selectKey(track,key){
   $('key-time').max=duration;
   $('key-mode').replaceChildren(...track.modes.map(([value,label])=>new Option(label,value)));
   $('key-mode').value=key.mode;
+  $('key-zoom-label').hidden=track.actor!==camera;
+  $('key-zoom').value=Math.round((key.zoom??1)*100);
 }
 function renderTracks(){
   for(const track of tracks){
@@ -218,9 +226,11 @@ function addKey(track){
   const t=tick(time);
   const {x,y,row}=track.actor;
   let key=track.keys.find(k=>k.t===t);
-  if(key)Object.assign(key,{x,y,row});
+  const pose={x,y,row};
+  if(track.actor===camera)pose.zoom=Number(zoomInput.value);
+  if(key)Object.assign(key,pose);
   else{
-    key={t,x,y,row,mode:track.modes[0][0]};
+    key={t,...pose,mode:track.modes[0][0]};
     track.keys.push(key);
     track.keys.sort((a,b)=>a.t-b.t);
   }
@@ -264,6 +274,12 @@ $('duration').onchange=e=>{
 $('key-time').oninput=()=>$('key-time').setCustomValidity('');
 $('key-time').onchange=e=>{if(selected&&Number.isFinite(e.target.valueAsNumber))retime(selected.track,selected.key,e.target.valueAsNumber);};
 $('key-mode').onchange=e=>{if(selected){selected.key.mode=e.target.value;seek(time);}};
+$('key-zoom').onchange=e=>{
+  if(selected?.track.actor!==camera||!Number.isFinite(e.target.valueAsNumber))return;
+  selected.key.zoom=clamp(e.target.valueAsNumber,100,350)/100;
+  e.target.value=Math.round(selected.key.zoom*100);
+  seek(time);
+};
 $('delete-key').onclick=()=>{
   if(!selected)return;
   const {track,key}=selected;
@@ -277,7 +293,7 @@ $('example').onclick=()=>{
   if(tracks.some(track=>track.keys.length)&&!confirm('Replace the current keyframes with the example?'))return;
   tracks[0].keys=[{t:0,x:.25,y:.62,row:0,mode:'walk'},{t:7,x:.78,y:.62,row:0,mode:'hold'}];
   tracks[1].keys=[{t:3,x:.68,y:.72,row:2,mode:'walk'},{t:5,x:.48,y:.76,row:1,mode:'hold'}];
-  tracks[2].keys=[{t:0,x:.34,y:.5,mode:'hitomi-x'},{t:7,x:.87,y:.5,mode:'hold'}];
+  tracks[2].keys=[{t:0,x:.34,y:.5,zoom:1.25,mode:'hitomi-x'},{t:7,x:.87,y:.5,zoom:1.25,mode:'hold'}];
   selected=null;
   $('key-editor').hidden=true;
   if(duration<7){$('duration').value=7;$('duration').onchange({target:$('duration')});}
