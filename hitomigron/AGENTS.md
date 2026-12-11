@@ -8,10 +8,11 @@ Update this **AGENTS.md in the same change as every app update**. Review the URL
 
 ## Start here
 
-1. Read this file before operating the page. Use the API in a browser tab on the sequencer's origin, or open a scene URL. The normal on-page controls remain an alternative.
+1. Read the live version of this file before operating the page. Use the URL switches, JSON fields, mode values, and API methods exactly as documented. Use the canonical spelling and casing. Avoid guessing or inventing switches, fields, enum values, or methods. When the requested operation has no documented URL switch, use the documented page API or on-page controls.
 2. Build independent Hitomi, Grön, and Camera tracks. A key only affects its own track. Its mode applies until the next key.
 3. Scrub to important timestamps to check the framing and poses, then play the scene. Use the returned scene URL to hand the editable sequence back to the user.
 4. Export only the files the user asks for. Use a browser download click or save the returned Blob with the browser automation's download facilities. Confirm export succeeded before reporting an artifact.
+5. Before handing off a scene URL, open it in a browser when available. Confirm the expected tracks and marks loaded and that the canvas shows the characters. If browser verification is unavailable, state that explicitly.
 
 ## Scene URL
 
