@@ -5,7 +5,7 @@
 <title>Hitomi &amp; Grön</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff9f2;color:#392d44;font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:100dvh}main{width:min(980px,100%);padding:clamp(14px,3vw,30px)}h1{font:italic 600 clamp(29px,6vw,58px) Georgia,serif;margin:0 0 12px;color:#422f4b}canvas{display:block;width:100%;height:clamp(220px,53dvh,515px);border-radius:24px;background:#f8f1df;border:1px solid #e7dcc8}section{display:flex;justify-content:space-between;gap:14px;padding:14px 4px 0}.control{display:grid;justify-items:center;gap:5px}.pad{width:clamp(75px,16vw,104px);aspect-ratio:1;border-radius:50%;border:1px solid #e3b9cb;background:#f9dce8;box-shadow:inset 0 3px 8px #71304c12;display:grid;place-items:center;touch-action:none;user-select:none;cursor:grab}.control:last-child .pad{background:#ebe0fa;border-color:#d5c2e9}.stick{width:49%;aspect-ratio:1;border-radius:50%;background:#fff9fd;box-shadow:0 3px 9px #49263e25;pointer-events:none}.keys{font-size:12px;color:#64576d}#status{margin:0;font-size:13px;align-self:center;text-align:center}
-.zoom{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 0}.zoom button{border:1px solid #dfcde2;background:#fff5fb;color:inherit;border-radius:12px;padding:6px 12px;min-height:44px;font:inherit;cursor:pointer}.zoom input{width:min(40vw,220px);accent-color:#8d6095}.zoom output{min-width:4ch;font-variant-numeric:tabular-nums}.mode{display:flex;justify-content:flex-end;gap:4px;margin:0 0 8px}.mode button{min-height:44px;padding:6px 15px;border:1px solid #dfcde2;border-radius:12px;background:#fff9fd;color:inherit;font:inherit;cursor:pointer}.mode button[aria-pressed="true"]{background:#ead9f2;border-color:#a57db1}#timeline{display:block;margin-top:18px;padding:15px;border:1px solid #e7dce3;border-radius:18px;background:#fffafc}.transport,#key-editor{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.transport label,#key-editor label{font-size:13px}#timeline button,#timeline input[type=number],#timeline select{font:inherit;color:inherit;border:1px solid #dfcde2;border-radius:8px;background:#fff;padding:6px}#timeline input[type=number]{width:5.5em}#timeline button{cursor:pointer;min-height:34px}#timeline button:disabled{opacity:.5}#scrub{width:100%;margin:12px 0;accent-color:#8d6095}.track{display:grid;grid-template-columns:5.1em 1fr auto;align-items:center;gap:9px;margin-bottom:6px}.rail{margin:0 14px;height:34px;position:relative;background:linear-gradient(#e7dce3,#e7dce3) center/100% 2px no-repeat}.rail .diamond{position:absolute;top:0;transform:translateX(-50%);touch-action:none;min-width:28px;background:#fffafc!important;color:#795788!important}.rail .diamond[aria-pressed=true]{background:#ead9f2!important}.playhead{position:absolute;pointer-events:none;top:0;bottom:0;width:1px;background:#aa647e}#key-editor[hidden]{display:none}#key-editor{margin-block:10px}[hidden]{display:none!important}#timeline p{margin:8px 0 0}#camera-pad{background:#e4eddd;border-color:#bacbb1}#exports{margin-top:14px;display:grid;gap:9px}#export-actions,.story-frame{display:flex;flex-wrap:wrap;align-items:center;gap:8px}#export-status{margin:0;min-height:1em;font-size:13px}#storyboard{display:flex;gap:8px;overflow:auto} .story-frame{flex:0 0 135px;justify-content:space-between} .story-frame img{width:100%;height:76px;object-fit:contain;background:#f4ede1;border-radius:7px}#timeline[aria-busy=true]{opacity:.8}</style>
+.zoom{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 0}.zoom button{border:1px solid #dfcde2;background:#fff5fb;color:inherit;border-radius:12px;padding:6px 12px;min-height:44px;font:inherit;cursor:pointer}.zoom input{width:min(40vw,220px);accent-color:#8d6095}.zoom output{min-width:4ch;font-variant-numeric:tabular-nums}.mode{display:flex;justify-content:flex-end;gap:4px;margin:0 0 8px}.mode button{min-height:44px;padding:6px 15px;border:1px solid #dfcde2;border-radius:12px;background:#fff9fd;color:inherit;font:inherit;cursor:pointer}.mode button[aria-pressed="true"]{background:#ead9f2;border-color:#a57db1}#timeline{display:block;margin-top:18px;padding:15px;border:1px solid #e7dce3;border-radius:18px;background:#fffafc}.transport,#key-editor{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.transport label,#key-editor label{font-size:13px}#timeline button,#timeline input[type=number],#timeline select{font:inherit;color:inherit;border:1px solid #dfcde2;border-radius:8px;background:#fff;padding:6px}#timeline input[type=number]{width:5.5em}#timeline button{cursor:pointer;min-height:34px}#timeline button:disabled{opacity:.5}#scrub{width:100%;margin:12px 0;accent-color:#8d6095}.track{display:grid;grid-template-columns:5.1em 1fr auto;align-items:center;gap:9px;margin-bottom:6px}.rail{margin:0 14px;height:34px;position:relative;background:linear-gradient(#e7dce3,#e7dce3) center/100% 2px no-repeat}.rail .diamond{position:absolute;top:0;transform:translateX(-50%);touch-action:none;min-width:28px;background:#fffafc!important;color:#795788!important}.rail .diamond[aria-pressed=true]{background:#ead9f2!important}.playhead{position:absolute;pointer-events:none;top:0;bottom:0;width:1px;background:#aa647e}#key-editor[hidden]{display:none}#key-editor{margin-block:10px}[hidden]{display:none!important}#timeline p{margin:8px 0 0}#camera-pad{background:#e4eddd;border-color:#bacbb1}#exports{margin-top:14px;display:grid;gap:9px}#export-actions,.story-frame{display:flex;flex-wrap:wrap;align-items:center;gap:8px}#export-status{margin:0;min-height:1em;font-size:13px}#storyboard{display:flex;gap:8px;overflow:auto} .story-frame{flex:0 0 135px;justify-content:space-between} .story-frame img{width:100%;height:76px;object-fit:contain;background:#f4ede1;border-radius:7px}#timeline[aria-busy=true]{opacity:.8}#agent-help{margin-top:16px;padding:12px 14px;border:1px solid #e7dce3;border-radius:12px;background:#fffafc}#agent-help summary{cursor:pointer;font-weight:600}#agent-help textarea{width:100%;min-height:7em;margin:8px 0;padding:9px;border:1px solid #dfcde2;border-radius:8px;font:inherit;color:inherit}#agent-help button{border:1px solid #dfcde2;background:#fff;border-radius:8px;padding:8px;font:inherit;color:inherit;cursor:pointer}#agent-help p{margin:8px 0}</style>
 <main>
 <h1>Hitomi &amp; Grön</h1>
 <div class="mode" role="group" aria-label="Character style"><button type="button" id="adult-mode" aria-pressed="true">Adult</button><button type="button" id="chibi-mode" aria-pressed="false">Chibi</button></div>
@@ -25,6 +25,7 @@
 <div id="exports"><div id="export-actions"><button type="button" id="download-frame">Download frame PNG</button><button type="button" id="mark-frame">Mark for storyboard</button><button type="button" id="download-story" disabled>Download storyboard PNG</button><button type="button" id="download-mp4">Download MP4</button></div><div id="storyboard" aria-label="Marked storyboard frames"></div><p id="export-status" role="status"></p></div>
 <p class="keys">Scrub to a time, pose with the joysticks, then add a key on that track. Tap a diamond to edit it or drag it to retime.</p>
 </section>
+<details id="agent-help"><summary>Use with an AI agent</summary><p><a href="AGENTS.md">Agent instructions</a> · <a href="SKILL.md">Skill</a></p><textarea id="agent-prompt" aria-label="Copyable agent prompt" readonly>Read https://decentricity.github.io/hitomigron/AGENTS.md first. Use the documented Hitomi & Grön page API or scene URL switches to carry out my animation request. Ask only about creative choices that block the work. Preview the result and return a scene link plus any requested exports.</textarea><button type="button" id="copy-agent">Copy agent prompt</button> <button type="button" id="copy-scene">Copy scene link</button><p id="agent-message" role="status"></p></details>
 </main>
 <script src="hitomi-hd.js"></script><script src="pig-hd.js"></script>
 <script src="hitomi-idle.js"></script><script src="pig-idle.js"></script>
@@ -123,8 +124,8 @@ function sampleActor(track,t,w,h){
   const arrived=previous?.mode==='walk'&&Math.hypot(key.x-previous.x,key.y-previous.y)>1e-6;
   return {x:key.x,y:key.y,row:arrived?facing(key.x-previous.x,key.y-previous.y,w,h):key.row,walking:false,phase:0};
 }
-function sampleCamera(t,w,h){
-  const track=tracks[2], {key,next}=segment(track,t);
+function sampleCamera(t,w,h,scene=tracks){
+  const track=scene[2], {key,next}=segment(track,t);
   if(!key)return next||track.origin;
   const progress=next?clamp((t-key.t)/(next.t-key.t),0,1):0;
   const magnification=key.zoom??1;
@@ -134,7 +135,7 @@ function sampleCamera(t,w,h){
   }
   const [target,axis]=key.mode.split('-');
   if(axis){
-    const follow=tracks[target==='hitomi'?0:1];
+    const follow=scene[target==='hitomi'?0:1];
     const from=sampleActor(follow,key.t,w,h),to=sampleActor(follow,t,w,h);
     return {x:key.x+to.x-from.x,y:key.y+(axis==='xy'?to.y-from.y:0),zoom:animatedZoom};
   }
@@ -267,23 +268,13 @@ $('scrub').oninput=e=>seek(Number(e.target.value));
 $('time').onchange=e=>seek(e.target.valueAsNumber||0);
 $('duration').onchange=e=>{
   const length=Math.round(clamp(e.target.valueAsNumber||duration,.1,120)*100)/100;
-  const trimmedKeys=tracks.reduce((sum,track)=>sum+track.keys.filter(key=>key.t>length).length,0);
-  const trimmedMarks=storyMarks.filter(mark=>mark.t>length);
-  if((trimmedKeys||trimmedMarks.length)&&!confirm('Shorten to '+length+'s and remove '+trimmedKeys+' keyframe(s) and '+trimmedMarks.length+' storyboard mark(s) after that time?')){
+  const keys=tracks.flatMap(track=>track.keys.filter(key=>key.t>length)).length;
+  const marks=storyMarks.filter(mark=>mark.t>length).length;
+  if((keys||marks)&&!confirm('Shorten to '+length+'s and remove '+keys+' keyframe(s) and '+marks+' storyboard mark(s) after that time?')){
     e.target.value=duration;
     return;
   }
-  for(const track of tracks)track.keys=track.keys.filter(key=>key.t<=length);
-  trimmedMarks.forEach(removeMark);
-  if(selected&&selected.key.t>length){
-    selected=null;
-    $('key-editor').hidden=true;
-  }
-  duration=length;
-  e.target.value=duration;
-  $('scrub').max=$('time').max=$('key-time').max=duration;
-  seek(time);
-  renderTracks();
+  resizeScene(length,{trim:true});
 };
 $('key-time').oninput=()=>$('key-time').setCustomValidity('');
 $('key-time').onchange=e=>{if(selected&&Number.isFinite(e.target.valueAsNumber))retime(selected.track,selected.key,e.target.valueAsNumber);};
@@ -473,8 +464,8 @@ $('mark-frame').onclick=wrapExport(()=>{
   refreshStoryboard();
   exportStatus.textContent='Marked '+stamp(shot.t)+' for the storyboard.';
 });
-$('download-story').onclick=wrapExport(async()=>{
-  if(!storyMarks.length)return;
+async function makeStoryboard(){
+  if(!storyMarks.length)throw Error('Mark at least one storyboard frame.');
   const sheet=document.createElement('canvas');
   const columns=Math.min(3,storyMarks.length),rows=Math.ceil(storyMarks.length/columns);
   const scale=Math.min(1,7600/(rows*228+82));
@@ -498,17 +489,22 @@ $('download-story').onclick=wrapExport(async()=>{
     c.font='15px system-ui';
     c.fillText((index+1)+'  ·  '+stamp(t),x,y+212);
   });
-  download(await png(sheet),'hitomi-gron-storyboard.png');
+  return png(sheet);
+}
+$('download-story').onclick=wrapExport(async()=>{
+  download(await makeStoryboard(),'hitomi-gron-storyboard.png');
   exportStatus.textContent='Downloaded '+storyMarks.length+' storyboard frame(s).';
 });
 const fps=30;
 function exportAnimation(target){
   const {w,h}=target;
   const style=chibiMode,magnification=zoom, length=duration;
+  const scene=tracks.map(track=>({...track,keys:track.keys.map(key=>({...key}))}));
+  const idleMotion=!reducedMotion.matches;
   return {length,paint(t){
-    const pose=sampleCamera(t,w,h);
-    const actors=tracks.slice(0,2).map(track=>({...track.actor,...sampleActor(track,t,w,h),idlePhase:reducedMotion.matches?0:(t*3)%4}));
-    target.paint(pose,tracks[2].keys.length?(pose.zoom??1):magnification,actors,style);
+    const pose=sampleCamera(t,w,h,scene);
+    const actors=scene.slice(0,2).map(track=>({...track.actor,...sampleActor(track,t,w,h),idlePhase:idleMotion?(t*3)%4:0}));
+    target.paint(pose,scene[2].keys.length?(pose.zoom??1):magnification,actors,style);
   }};
 }
 async function encodeMp4(target,animation){
@@ -570,6 +566,14 @@ function recordMp4(target,animation){
     timer=setTimeout(record,1000/fps);
   });
 }
+async function makeMp4(target,animation){
+  let movie;
+  try{movie=await encodeMp4(target,animation);}
+  catch(error){movie=await recordMp4(target,animation);if(!movie)throw error;}
+  movie??=await recordMp4(target,animation);
+  if(!movie?.size)throw Error('MP4 encoding is unavailable in this browser.');
+  return movie;
+}
 $('download-mp4').onclick=wrapExport(async()=>{
   if(exporting)return;
   const target=renderTarget();
@@ -582,10 +586,7 @@ $('download-mp4').onclick=wrapExport(async()=>{
   controls.forEach(input=>{input.disabled=true;});
   exportStatus.textContent='Preparing MP4…';
   try{
-    let movie;
-    try{movie=await encodeMp4(target,animation);}catch(error){movie=await recordMp4(target,animation);if(!movie)throw error;}
-    movie??=await recordMp4(target,animation);
-    if(!movie?.size)throw Error('MP4 encoding is unavailable in this browser.');
+    const movie=await makeMp4(target,animation);
     download(movie,'hitomi-gron-animation.mp4');
     exportStatus.textContent='Downloaded MP4.';
   }finally{
@@ -593,6 +594,206 @@ $('download-mp4').onclick=wrapExport(async()=>{
     exporting=false;
   }
 });
+const sceneTracks={hitomi:tracks[0],pig:tracks[1],camera:tracks[2]};
+function trackFor(id){
+  if(!Object.hasOwn(sceneTracks,id))throw Error('Unknown track '+id+'.');
+  return sceneTracks[id];
+}
+function validNumber(value,min,max,label){
+  if(typeof value!=='number'||!Number.isFinite(value)||value<min||value>max)throw Error(label+' must be between '+min+' and '+max+'.');
+  return value;
+}
+function readPose(data,id){
+  const pose={x:validNumber(data.x,0,1,'x'),y:validNumber(data.y,0,1,'y')};
+  if(id==='camera')pose.zoom=validNumber(data.zoom??1,1,3.5,'Zoom');
+  else{
+    pose.row=validNumber(data.row??2,0,7,'Direction row');
+    if(!Number.isInteger(pose.row))throw Error('Direction row must be an integer.');
+  }
+  return pose;
+}
+function readKey(data,id,length){
+  const track=trackFor(id);
+  const t=Math.min(length,Math.round(validNumber(data.t,0,length,'Key time')*100)/100);
+  const mode=data.mode??track.modes[0][0];
+  if(!track.modes.some(([value])=>value===mode))throw Error('Invalid mode for '+id+'.');
+  return {t,...readPose(data,id),mode};
+}
+function getScene(){
+  return {
+    version:1,duration,time:tick(time),mode:chibiMode?'chibi':'adult',zoom:Number(zoomInput.value),
+    tracks:Object.fromEntries(Object.entries(sceneTracks).map(([id,track])=>[id,track.keys.map(key=>({...key}))])),
+    poses:Object.fromEntries(Object.entries(sceneTracks).map(([id,{actor}])=>[id,id==='camera'?{x:actor.x,y:actor.y,zoom:Number(zoomInput.value)}:{x:actor.x,y:actor.y,row:actor.row}])),
+    marks:storyMarks.map(mark=>mark.t)
+  };
+}
+function displayDuration(){
+  $('duration').value=duration;
+  $('scrub').max=$('time').max=$('key-time').max=duration;
+}
+function setPlayhead(t){
+  seek(t);
+  return tick(time);
+}
+function clearSelection(){
+  selected=null;
+  $('key-editor').hidden=true;
+}
+function setAgentStyle(mode){
+  if(!['adult','chibi'].includes(mode))throw Error('Mode must be adult or chibi.');
+  setCharacterMode(mode==='chibi');
+}
+function poseTrack(id,data){
+  const track=trackFor(id);
+  const pose=readPose({...track.actor,zoom:Number(zoomInput.value),...data},id);
+  playing=false;
+  const {zoom:scale,...position}=pose;
+  Object.assign(track.actor,position);
+  if(id==='camera'){zoom=scale;setZoom(scale);}
+  else Object.assign(track.actor,{walking:false,phase:0,idlePhase:0});
+  updateTransport();
+  return pose;
+}
+function upsertKey(id,data){
+  const track=trackFor(id), key=readKey(data,id,duration);
+  const index=track.keys.findIndex(old=>old.t===key.t);
+  if(index<0)track.keys.push(key);
+  else track.keys[index]=key;
+  track.keys.sort((a,b)=>a.t-b.t);
+  selectKey(track,key);
+  seek(key.t);
+  renderTracks();
+  return {...key};
+}
+function deleteAgentKey(id,t){
+  const track=trackFor(id), key=track.keys.find(k=>k.t===tick(validNumber(t,0,duration,'Key time')));
+  if(!key)return false;
+  track.keys.splice(track.keys.indexOf(key),1);
+  if(selected?.key===key)clearSelection();
+  seek(time);
+  renderTracks();
+  return true;
+}
+function resizeScene(length,options={}){
+  const requested=Math.round(validNumber(length,.1,120,'Duration')*100)/100;
+  const keys=tracks.flatMap(track=>track.keys.filter(key=>key.t>requested)).length;
+  const marks=storyMarks.filter(mark=>mark.t>requested).length;
+  if((keys||marks)&&options.trim!==true)throw Error('Trimming would remove '+keys+' keyframe(s) and '+marks+' storyboard mark(s). Pass {trim:true} to proceed.');
+  for(const track of tracks)track.keys=track.keys.filter(key=>key.t<=requested);
+  for(let i=storyMarks.length-1;i>=0;i--)if(storyMarks[i].t>requested)storyMarks.splice(i,1);
+  if(selected?.key.t>requested)clearSelection();
+  duration=requested;
+  displayDuration();
+  seek(time);
+  refreshStoryboard();
+  renderTracks();
+  return duration;
+}
+function timelineFrame(at){
+  const t=validNumber(at,0,duration,'Frame time');
+  const target=renderTarget();
+  exportAnimation(target).paint(t);
+  return target.surface;
+}
+function markAgentFrame(at=tick(time)){
+  const t=tick(validNumber(at,0,duration,'Storyboard time'));
+  const mark={t,image:timelineFrame(t)};
+  const i=storyMarks.findIndex(item=>item.t===t);
+  if(i<0)storyMarks.push(mark);
+  else storyMarks[i]=mark;
+  storyMarks.sort((a,b)=>a.t-b.t);
+  refreshStoryboard();
+  return t;
+}
+function loadScene(data){
+  if(!data||typeof data!=='object'||data.version!==1)throw Error('Expected a version 1 scene.');
+  const length=validNumber(data.duration??10,.1,120,'Duration');
+  const start=validNumber(data.time??0,0,length,'Playhead');
+  const mode=data.mode??'adult';
+  if(!['adult','chibi'].includes(mode))throw Error('Mode must be adult or chibi.');
+  const magnification=validNumber(data.zoom??1,1,3.5,'Zoom');
+  const keys=Object.keys(sceneTracks).map(id=>{
+    const results=(data.tracks?.[id]??[]).map(key=>readKey(key,id,length)).sort((a,b)=>a.t-b.t);
+    if(results.some((key,i)=>i>0&&results[i-1].t===key.t))throw Error('Duplicate key time on '+id+'.');
+    return results;
+  });
+  const poses=Object.keys(sceneTracks).filter(id=>data.poses?.[id]).map(id=>[id,readPose(data.poses[id],id)]);
+  const marks=[...new Set((data.marks??[]).map(t=>Math.min(length,Math.round(validNumber(t,0,length,'Storyboard time')*100)/100)))].sort((a,b)=>a-b);
+  clearSelection();
+  tracks.forEach((track,i)=>{track.keys=keys[i];});
+  duration=length;
+  displayDuration();
+  setAgentStyle(mode);
+  zoom=magnification;
+  setZoom(zoom);
+  seek(start);
+  for(const [id,pose] of poses)poseTrack(id,pose);
+  const generated=marks.map(t=>({t,image:timelineFrame(t)}));
+  storyMarks.splice(0,storyMarks.length,...generated);
+  refreshStoryboard();
+  renderTracks();
+  return getScene();
+}
+function buildSceneUrl(scene=getScene()){
+  const url=new URL(location.pathname,location.origin);
+  url.hash=new URLSearchParams({scene:JSON.stringify(scene)}).toString();
+  return url.href;
+}
+function initializeAgentApi(){
+  window.HitomiGron=Object.freeze({
+    version:1,
+    getScene,loadScene,sceneUrl:buildSceneUrl,setDuration:resizeScene,setStyle:setAgentStyle,
+    seek:t=>setPlayhead(validNumber(t,0,duration,'Playhead')),
+    play(){if(!playing)$('play').click();},
+    pause(){if(playing)$('play').click();},
+    setZoom(value){zoom=validNumber(value,1,3.5,'Zoom');setZoom(zoom);},
+    setPose:poseTrack,setKeyframe:upsertKey,deleteKeyframe:deleteAgentKey,
+    markFrame:markAgentFrame,
+    unmarkFrame(t){const mark=storyMarks.find(item=>item.t===tick(validNumber(t,0,duration,'Storyboard time')));if(mark)removeMark(mark);return Boolean(mark);},
+    exportFrame(t){return png(t===undefined?captureFrame().image:timelineFrame(t));},
+    exportStoryboard:makeStoryboard,
+    async exportMp4(){
+      const target=renderTarget();
+      const animation=exportAnimation(target);
+      return makeMp4(target,animation);
+    },
+    loadExample(){if(tracks.some(track=>track.keys.length))throw Error('Load an empty scene before replacing it with the example.');$('example').click();}
+  });
+  const safeCopy=async(value,label)=>{
+    try{await navigator.clipboard.writeText(value);$('agent-message').textContent=label+' copied.';}
+    catch{ 
+      const prompt=$('agent-prompt');
+      prompt.value=value;
+      prompt.focus();
+      prompt.select();
+      $('agent-message').textContent='Text selected. Copy it from the field.';
+    }
+  };
+  const originalPrompt=$('agent-prompt').value;
+  $('copy-agent').onclick=()=>safeCopy(originalPrompt,'Agent prompt');
+  $('copy-scene').onclick=()=>safeCopy(buildSceneUrl(),'Scene link');
+  try{
+    const query=new URLSearchParams(location.search);
+    const fragment=new URLSearchParams(location.hash.slice(1));
+    const args=new URLSearchParams([...query,...fragment]);
+    const scene=args.get('scene');
+    if(scene!==null)loadScene(JSON.parse(scene));
+    else if(args.get('example')==='1')window.HitomiGron.loadExample();
+    if(args.has('duration'))resizeScene(Number(args.get('duration')),{trim:args.get('trim')==='1'});
+    if(args.has('mode'))setAgentStyle(args.get('mode'));
+    if(args.has('t'))window.HitomiGron.seek(Number(args.get('t')));
+    if(args.has('zoom'))window.HitomiGron.setZoom(Number(args.get('zoom')));
+    if(args.has('marks'))for(const t of args.get('marks').split(','))markAgentFrame(Number(t));
+    const action=args.get('export');
+    if(action!==null){
+      const buttons={frame:'download-frame',storyboard:'download-story',mp4:'download-mp4'};
+      if(!Object.hasOwn(buttons,action))throw Error('Unknown export type.');
+      $(buttons[action]).click();
+    }
+    if(args.get('play')==='1')window.HitomiGron.play();
+  }catch(error){status.textContent='Scene URL: '+error.message;}
+  window.dispatchEvent(new Event('hitomigron:ready'));
+}
 function loadSprite(image, key){
   return new Promise((resolve,reject)=>{
     image.onload=resolve;
@@ -604,6 +805,6 @@ Promise.all(players.flatMap(p=>[
   loadSprite(p.image,p.asset),
   loadSprite(p.idleImage,p.asset+'Idle'),
   loadSprite(p.chibiImage,p.asset+'Chibi')
-])).then(()=>{status.textContent='';requestAnimationFrame(draw);}).catch(()=>{status.textContent='The walk sheets could not load.';});
+])).then(()=>{status.textContent='';requestAnimationFrame(draw);initializeAgentApi();}).catch(()=>{status.textContent='The walk sheets could not load.';});
 </script>
 </html>
