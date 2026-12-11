@@ -93,3 +93,14 @@ Track IDs are `hitomi`, `pig`, and `camera`. For a new scene, use `loadScene` to
 ## Manual controls
 
 Use the character and camera joysticks or keyboard controls on the page. Scrub, stage the active pose, and use that track's **+ Keyframe** button. Select a diamond to edit its time, transition mode, or camera zoom. Use the frame, storyboard, and movie buttons beneath the timeline. Directly below the title, expand **Use with an AI agent** for the handoff prompt and **Copy scene link**. The prompt asks the receiving agent to return an editable scene link plus MP4.
+
+
+## Voice, jumps and close-ups
+
+Open **Voice & jumps**, choose the speaker and scrub to the insertion time. Record and stop, or import a local audio file. Hitomi and Pig open their mouths on audible portions of their own clips when their faces are visible. Narrator clips play over the scene. Overlapping clips mix. Use the cue list to seek or remove a cue. Save and open a project JSON to carry the recordings between browsers. Scene links carry jumps and choreography only. When delivering a voiced scene, include its project file and the requested MP4.
+
+- `addJump({actor,t,duration,height})` adds a jump. Actor is `hitomi` or `pig`, duration is 0.1–10 seconds (default 0.65), and height is 0.05–2 sprite heights (default 0.45). A scene can include a `jumps` array with the same objects. Shadows stay on the ground.
+- `await addVoice(blob,speaker,t)` imports a decodable local audio Blob. Speaker is `hitomi`, `pig` or `narrator`. Time defaults to the playhead. Recording needs microphone permission. **Save project with audio** preserves the clip data. Loading a plain scene replaces the audio.
+- `await exportProject()` returns a JSON Blob. `await importProject(blob)` restores its scene and embedded audio. Use these methods on `window.HitomiGron`.
+- Preview and MP4 mix clips from their timeline times and cut playback at the scene end. The MP4 uses a supported browser audio encoder or real-time MP4 recorder. Test audio on the target player. PNGs and storyboard frames include the jump and speaking pose at the sampled time.
+- Close-ups use sharpened 640-pixel upscales of intact approved sprite cells for both styles. These preserve the original pose alignment. Zoom remains 100–350%.
