@@ -91,4 +91,4 @@ Track IDs are `hitomi`, `pig`, and `camera`. For a new scene, use `loadScene` to
 
 ## Manual controls
 
-Use the character and camera joysticks or keyboard controls on the page. Scrub, stage the active pose, and use that track's **+ Keyframe** button. Select a diamond to edit its time, transition mode, or camera zoom. Use the frame, storyboard, and movie buttons beneath the timeline. Expand **Use with an AI agent** for the handoff prompt and **Copy scene link**.
+Use the character and camera joysticks or keyboard controls on the page. Scrub, stage the active pose, and use that track's **+ Keyframe** button. Select a diamond to edit its time, transition mode, or camera zoom. Use the frame, storyboard, and movie buttons beneath the timeline. Directly below the title, expand **Use with an AI agent** for the handoff prompt and **Copy scene link**. The prompt asks the receiving agent to return an editable scene link plus MP4.
