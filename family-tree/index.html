@@ -1,0 +1,439 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Family Tree</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7ef;color:#253e39;font:15px system-ui}header,nav,.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{padding:22px 4%;border-bottom:1px solid #dddacc;justify-content:space-between}strong,h1,h2{font:normal 30px Georgia}strong{font-style:italic}small{font:600 11px system-ui;letter-spacing:2px;text-transform:uppercase;color:#66776c}button,input,select{background:white;border:1px solid #dedfd6;border-radius:24px;padding:10px 16px;font:inherit;color:inherit;cursor:pointer}button:hover,button.on{background:#24483e;color:white}nav{justify-content:center;padding:16px 0}main{max-width:1330px;margin:auto;padding:0 3% 40px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:20px;align-items:center}article,aside{padding:24px;background:#fffefa;border:1px solid #e5e2d8;border-radius:20px;line-height:1.65}article{max-width:820px;margin:12px auto}h2{margin:12px 0}a{color:#286957}#chart{overflow:auto;max-height:69vh}svg{display:block;width:100%;min-width:640px}g{cursor:pointer}g:hover path,g:focus path,.selected{stroke:#224c41;stroke-width:3}text{pointer-events:none;font:15px Georgia;fill:#18372e}.bar{justify-content:center;margin:12px 0}aside button,article button{margin:3px;font-size:14px}#results{position:absolute;right:4%;z-index:2;background:white;max-height:60vh;overflow:auto}#results button{display:block;width:100%}hr{border:0;border-top:1px solid #dedfd6;margin:20px 0}footer{text-align:center;color:#61736c;margin:22px} @media(max-width:850px){.layout{display:block}nav button{padding:8px;font-size:13px}header{justify-content:center}svg{min-width:0}aside{margin-top:18px}}
+
+.newslink{display:block;padding:9px 0;line-height:1.45;text-decoration:none;border-bottom:1px solid #dfded4}
+.newslink:hover{text-decoration:underline}
+.newslink time{display:inline-block;min-width:104px;font-size:13px;color:#62695f}
+.reader{display:grid;grid-template-columns:1fr 1.1fr;margin:18px auto;max-width:1090px;background:#fffefa;border:1px solid #dedfd6;border-radius:18px;overflow:hidden;line-height:1.65}
+.reader section{padding:clamp(18px,3vw,42px);min-width:0}
+.paper{background:#e8e5d9;text-align:center;font-size:13px}
+.cut{position:relative;overflow:hidden;width:100%;max-width:450px;margin:auto;box-shadow:0 3px 13px #3b2f1d26}
+.cut img{position:absolute;max-width:none;height:auto}
+.quote{border-left:3px solid #ba9559;padding-left:14px;font:italic 19px/1.45 Georgia}
+#results .newslink{padding:10px;max-width:290px}aside .newslink time{display:block}
+@media(max-width:760px){.reader{display:block}.newslink time{display:block}.bar{font-size:14px}}
+</style>
+<header><div><strong>Family Tree</strong></div><div><input aria-label="Search family" placeholder="Search family…" type=search id=q><div id=results></div></div></header><nav></nav><main></main>
+<script>
+const data=[
+['Pandu Sastrowardoyo','Family historian','Pandu supplied the names of both parents and all four grandparents. Explore the family through the fan, or open Artifacts to read the family notices and medical school records in the Dutch press.'],
+['dr. Aswin Sastrowardoyo','Father','Son of Soemarsono and Inneke, also known as Inna.'],
+['Ika Sarawati Sulandjari Sarah','Mother','Daughter of Bambang Sarah and Ataswarin Moewardi.'],
+['Soemarsono Sastrowardoyo','Paternal grandfather','The likely match for “Sumarson” in branch 10 of the family board and Sumarsono (1922–2008), physician and author of Kembali ke Uteran. The link to Sutedjo and Suyati is provisional.'],
+['Inneke / Inna','Paternal grandmother','Pandu recalls Iberian ancestry. Her maiden name, the region and the generations involved remain unknown.'],
+['Bambang Sarah','Maternal grandfather','Father of Ika Sarawati Sulandjari Sarah. His parents have yet to be identified.'],
+['Ataswarin Moewardi','Maternal grandmother','Mother of Ika. Pandu identified Dr. Moewardi as her great-grandfather in this branch.'],
+['Sutedjo Sastrowardoyo','Probable great-grandfather','Also recorded as Sutejo Sastrowardojo. Reportedly a wedana in Uteran, Geger, Madiun. The family board lists 14 branches.'],
+['Suyati Kartokusumo','Probable great-grandmother','A biography of Sunario names Suyati and Sutejo as his parents and describes a household of fourteen children.'],
+,,,,['Dr. Moewardi','Maternal great-grandfather','Physician, STOVIA graduate and Indonesian national hero from Pati. Pandu confirms the great-grandfather relationship. His placement through Ataswarin follows the context of her account.'],
+,['Raden Mas Sastrosentono','Possible great-great-grandfather','Reported father of Sutejo. Sunario’s biography describes his grandfather Sastrosentono as a retired cadastral official in Madiun.']
+];
+data[14]=['Susilowati','Maternal great-grandmother','Tokoh dates her marriage to Moewardi to 1939. The Pati archives name their five children as Ataswarin Kamarijah, Kusumarita, Cipto Juwono, Banteng Witjaksono and Happy Anandarin Wahyuningsih. After Moewardi disappeared, Susilowati raised the children. A matching name in the paternal branch list alone cannot establish identity.'];
+data[27]=['Mas Sastrowardojo','Maternal great-great-grandfather','A mantri guru, a senior teacher in Jakenan, Pati. In 1913 he moved to Jakenan to teach. He later sought a recommendation from Dr. Umar of Cilacap, an uncle of Moewardi, for his son’s medical education. Pandu’s family describes the shared name as a coincidence. This Pati schoolteacher was unrelated to the paternal Sastrowardoyo family, according to that account.'];
+data[28]=['Roepeni','Maternal great-great-grandmother','Both Pati and Tokoh name Roepeni as Moewardi’s mother. Pati describes him as the seventh child in a family of thirteen. The account gives no earlier generation for Roepeni.'];
+data[13][2]='Born in Randukuning, Pati, on 30 January 1907. He attended school in Kudus and won a scholarship to STOVIA. His first marriage, to Suprapti, produced Sri Sejati and Adi. He later married Susilowati. He disappeared in Solo in September 1948. His family continued looking for him for decades.';
+data[6][2]='Pandu names Ataswarin Moewardi as Ika’s mother. The Pati archives list Ataswarin Kamarijah among the children of Moewardi and Susilowati. Tokoh also lists that name. The match rests on the distinctive given name and Pandu’s identification of her great-grandfather.';
+data[1][2]+=' In a 2015 report on Chaseiro, ANTARA identifies Aswin as a physician, singer and guitarist. The band took two letters of its name from Aswin, while the other six members each supplied one.';
+data[4][2]+=' A biography of Marina Joesoef uses Ina Sastrowardoyo and identifies Aswin as Marina’s brother. This gives us another spelling to search, but no birth surname or evidence for a specific Iberian country.';
+data[3][2]+=' Marina Joesoef’s biography identifies her father as Dr. Sumarsono and her brother as Dr. Aswin W. Sastrowardoyo. It places the family in Los Angeles and Leiden during his urology training in the early 1960s.';
+data[8][2]+=' The same account also calls her Raden Ayu Ratna Suyati Sastrowardoyo. Sunario was the eldest child.';
+const branches='Sunario Sudibyo Sulasmi Sunardjo Susilowati Sunarti Sukanti Subekti Suryono Sumarson Subagio Sumarti Sumarsongko Palupi'.split(' ');
+const tabs=['Tree','Branches','Artifacts','Timeline','Places','Summary'],main=document.querySelector('main'),nav=document.querySelector('nav');
+let person=0,zoom=1,depth=5;
+const link=(url,label)=>'<a href="https://'+url+'">'+label+' ↗</a>',family=link('en.wikipedia.org/wiki/Sastrowardoyo_family','Sastrowardoyo family'),sun=link('id.wikipedia.org/wiki/Soenario','Sunario'),moe=link('id.wikipedia.org/wiki/Moewardi','Moewardi');
+const btn=i=>'<button onclick="show(0,'+i+')">'+data[i][0]+'</button>';
+const pati=link('dinasarpus.patikab.go.id/halaman/detail/dokter-moewardi--dokter-pejuang-dari-pati','Pati regency archives'),tok=link('tokoh.id/tokoh/pahlawan/dr-moewardi/','Tokoh Indonesia'),mar=link('en.wikipedia.org/wiki/Marina_Joesoef','Marina Joesoef biography'),ant=link('www.antaranews.com/berita/498593/cerita-tujuh-pemuda-chaseiro','ANTARA · Chaseiro'),indo=link('id.wikipedia.org/wiki/Keluarga_Sastrowardoyo','Indonesian family entry');
+const refs={1:['Pandu',ant,mar],3:['Pandu','Family board',mar,sun,family],4:['Pandu',mar],6:['Pandu',pati,tok],7:['Family board',sun,family],8:[sun],13:['Pandu',pati,tok],14:[pati,tok],15:[sun,family,indo],27:['Pandu’s account',pati,tok],28:[pati,tok]};
+const press=[
+  {
+    "id": "ddd:011072465:mpeg21:a0104",
+    "paper": "Bataviaasch nieuwsblad",
+    "date": "1929-05-08",
+    "page": "2",
+    "scan": "ddd:011072465:mpeg21:p006",
+    "people": [
+      13
+    ],
+    "title": "Moewardi advances at STOVIA",
+    "box": [
+      380,
+      1502,
+      326,
+      360
+    ],
+    "excerpt": "Bevorderd tot de 5de klasse",
+    "summary": "A student named Moewardi advanced from the fourth to the fifth year of the medical division at STOVIA.",
+    "note": "Probable match. The list gives no birthplace. An earlier preparatory list and a later sixth-year report also name Moewardi.",
+    "also": [
+      {
+        "id": "ddd:010219292:mpeg21:a0142",
+        "paper": "Het nieuws van den dag voor Nederlandsch-Indië",
+        "date": "1922-05-08",
+        "page": "13",
+        "scan": "ddd:010219292:mpeg21:p013"
+      },
+      {
+        "id": "ddd:010279356:mpeg21:a0188",
+        "paper": "De Indische courant",
+        "date": "1931-05-06",
+        "page": "13",
+        "scan": "ddd:010279356:mpeg21:p013"
+      }
+    ]
+  },
+  {
+    "id": "ddd:011073374:mpeg21:a0043",
+    "paper": "Bataviaasch nieuwsblad",
+    "date": "1933-11-11",
+    "page": "2",
+    "scan": "ddd:011073374:mpeg21:p002",
+    "people": [
+      13
+    ],
+    "title": "A doctor from Pati",
+    "box": [
+      1684,
+      2618,
+      340,
+      98
+    ],
+    "excerpt": "Bevorderd tot Indisch arts de heer M. Moewardi (Patti).",
+    "summary": "STOVIA announced that M. Moewardi of Pati had qualified as a physician in the Dutch East Indies.",
+    "note": "The school and birthplace identify him more closely than the name alone. The Pati biography dates his diploma to 1 December. This newspaper reported the result earlier, on 11 November.",
+    "also": [
+      {
+        "id": "ddd:010229950:mpeg21:a0037",
+        "paper": "Het nieuws van den dag voor Nederlandsch-Indië",
+        "date": "1933-11-13",
+        "page": "3",
+        "scan": "ddd:010229950:mpeg21:p003"
+      }
+    ]
+  },
+  {
+    "id": "ddd:011073388:mpeg21:a0152",
+    "paper": "Bataviaasch nieuwsblad",
+    "date": "1933-11-28",
+    "page": "6",
+    "scan": "ddd:011073388:mpeg21:p006",
+    "people": [
+      13
+    ],
+    "title": "Permission to practise medicine",
+    "box": [
+      1340,
+      110,
+      332,
+      510
+    ],
+    "excerpt": "Toegelaten tot uitoefening der genees-, heel- en verloskundige practijk",
+    "summary": "The public health notice authorizes Mas Moewardi to practise medicine, surgery and obstetrics in the Dutch East Indies.",
+    "note": "The final paragraph under Dienst der Volksgezondheid records authorization to practise. The earlier exam result records a separate step.",
+    "also": []
+  },
+  {
+    "id": "ddd:011073399:mpeg21:a0073",
+    "paper": "Bataviaasch nieuwsblad",
+    "date": "1933-12-11",
+    "page": "4",
+    "scan": "ddd:011073399:mpeg21:p004",
+    "people": [
+      13
+    ],
+    "title": "Reduced fees twice a week",
+    "box": [
+      364,
+      1216,
+      334,
+      238
+    ],
+    "excerpt": "Maandag en Donderdag speciaal tarief voor minvermogenden.",
+    "summary": "Dr. Moewardi advertised a special rate on Mondays and Thursdays for patients of limited means. His consulting hours were 7–10 in the morning and 4–6 in the afternoon.",
+    "note": "The practice was at O. Tamarindelaan 47. The telephone number in this advertisement recurs in the 1935 notice announcing his move.",
+    "also": []
+  },
+  {
+    "id": "ddd:011074146:mpeg21:a0036",
+    "paper": "Bataviaasch nieuwsblad",
+    "date": "1935-02-26",
+    "page": "4",
+    "scan": "ddd:011074146:mpeg21:p004",
+    "people": [
+      13
+    ],
+    "title": "Moewardi remembers Soeprapti",
+    "box": [
+      48,
+      410,
+      330,
+      300
+    ],
+    "excerpt": "mijn innig geliefde Vrouw, mijn kameraad",
+    "summary": "“My dearly beloved wife, my companion.” In a notice signed Moewardi, he reported the death of Raden Adjeng Soeprapti on 25 February 1935, following the birth of a son the previous evening. He wrote that the baby was well.",
+    "note": "The son is unnamed in the notice. The Pati biography distinguishes the children of this first marriage from the children of Susilowati.",
+    "also": []
+  },
+  {
+    "id": "ddd:011073967:mpeg21:a0059",
+    "paper": "Bataviaasch nieuwsblad",
+    "date": "1935-08-01",
+    "page": "4",
+    "scan": "ddd:011073967:mpeg21:p004",
+    "people": [
+      13
+    ],
+    "title": "The move to Djoharlaan 8",
+    "box": [
+      380,
+      334,
+      324,
+      164
+    ],
+    "excerpt": "is verhuisd naar DJOHARLAAN 8",
+    "summary": "Moewardi moved his medical and obstetric practice to Djoharlaan 8 and kept the same telephone number.",
+    "note": "This address connects the practice, the 1936 clinic meeting and the Batavia reception in the 1939 wedding notice. A February 1939 advertisement still lists the same address.",
+    "also": [
+      {
+        "id": "ddd:010864209:mpeg21:a0066",
+        "paper": "Bataviaasch nieuwsblad",
+        "date": "1939-02-01",
+        "page": "4",
+        "scan": "ddd:010864209:mpeg21:p004"
+      }
+    ]
+  },
+  {
+    "id": "ddd:011109009:mpeg21:a0150",
+    "paper": "Soerabaijasch handelsblad",
+    "date": "1936-04-28",
+    "page": "4",
+    "scan": "ddd:011109009:mpeg21:p008",
+    "people": [
+      13
+    ],
+    "title": "A clinic planned at home",
+    "box": [
+      1652,
+      2226,
+      322,
+      450
+    ],
+    "excerpt": "ten huize van dokter Moewardi",
+    "summary": "Merchants gathered at Dr. Moewardi’s home on Djoharlaan to discuss opening an outpatient clinic. They pledged 3,000 guilders. Moewardi, A. Rais and Raman Tamin were named to lead the founding committee.",
+    "note": "The organizers intended to transfer the clinic to the community once it had proved viable. The report documents the plan, but does not establish when the clinic opened.",
+    "also": [
+      {
+        "id": "ddd:010285135:mpeg21:a0338",
+        "paper": "De Indische courant",
+        "date": "1936-04-28",
+        "page": "II",
+        "scan": "ddd:010285135:mpeg21:p018"
+      }
+    ]
+  },
+  {
+    "id": "ddd:010864810:mpeg21:a0023",
+    "paper": "Bataviaasch nieuwsblad",
+    "date": "1938-02-02",
+    "page": "2",
+    "scan": "ddd:010864810:mpeg21:p002",
+    "people": [
+      13
+    ],
+    "title": "An appointment in Batavia",
+    "box": [
+      1684,
+      442,
+      328,
+      176
+    ],
+    "excerpt": "keel-, neus- en oor-heelkunde",
+    "summary": "Effective 31 January 1938, Dr. Moewardi temporarily took up duties as a clinical assistant in the ear, nose and throat department at the Geneeskundige Hoogeschool in Batavia.",
+    "note": "The newspaper published the appointment on 2 February. It describes a temporary post.",
+    "also": []
+  },
+  {
+    "id": "ddd:010861507:mpeg21:a0108",
+    "paper": "Bataviaasch nieuwsblad",
+    "date": "1939-10-07",
+    "page": "4",
+    "scan": "ddd:010861507:mpeg21:p004",
+    "people": [
+      13,
+      14
+    ],
+    "title": "An October wedding in Kendal",
+    "box": [
+      44,
+      142,
+      308,
+      244
+    ],
+    "excerpt": "Ondertrouwd: MOEWARDI en R. r. SOESILOWATI",
+    "summary": "Moewardi and R. r. Soesilowati announced their marriage plans. The ceremony was set for 11 October 1939 at 8 a.m. in Soekoredjo, Kendal, with an evening reception. A second reception was scheduled for 14 October at Djoharlaan 8 in Batavia.",
+    "note": "The notice records the intended dates. It is not a marriage certificate. Further down the same column, Dr. Moewardi announced a break from practice from 8 to 25 October, with Dr. Soekonto covering emergency house calls.",
+    "also": [
+      {
+        "id": "ddd:010227397:mpeg21:a0070",
+        "paper": "Het nieuws van den dag voor Nederlandsch-Indië",
+        "date": "1939-10-07",
+        "page": "4",
+        "scan": "ddd:010227397:mpeg21:p004"
+      }
+    ],
+    "second": [
+      44,
+      748,
+      308,
+      194
+    ]
+  },
+  {
+    "id": "ddd:011121626:mpeg21:a0157",
+    "paper": "Soerabaijasch handelsblad",
+    "date": "1941-08-07",
+    "page": "2",
+    "scan": "ddd:011121626:mpeg21:p006",
+    "people": [
+      3
+    ],
+    "title": "From second to third year in Surabaya",
+    "box": [
+      1718,
+      50,
+      290,
+      552
+    ],
+    "excerpt": "N.I.A.S. · Van 2 naar 3",
+    "summary": "The NIAS medical school in Surabaya listed M. Soemarsono Sastrowardojo among students advancing from year two to year three. His name appears near the end of the section.",
+    "note": "Probable match to Pandu’s grandfather. The name and field agree with the 1951 report. Neither list identifies his parents or explains the intervening decade.",
+    "also": [
+      {
+        "id": "ddd:011176266:mpeg21:a0062",
+        "paper": "De Indische courant",
+        "date": "1941-08-07",
+        "page": "II",
+        "scan": "ddd:011176266:mpeg21:p002"
+      }
+    ]
+  },
+  {
+    "id": "ddd:010475370:mpeg21:a0055",
+    "paper": "De nieuwsgier",
+    "date": "1951-08-29",
+    "page": "2",
+    "scan": "ddd:010475370:mpeg21:p002",
+    "people": [
+      3
+    ],
+    "title": "The semi-arts examination",
+    "box": [
+      1164,
+      1432,
+      286,
+      154
+    ],
+    "excerpt": "Semi-arts · M. Soemarsono Sastrowardojo",
+    "summary": "The University of Indonesia medical faculty reported that M. Soemarsono Sastrowardojo had passed the semi-arts examination, an intermediate medical qualification.",
+    "note": "The same name appears in Java-bode on the same day. The two papers report one result. The spelling here matches the 1941 promotion list.",
+    "also": [
+      {
+        "id": "ddd:010864077:mpeg21:a0126",
+        "paper": "Java-bode",
+        "date": "1951-08-29",
+        "page": "3",
+        "scan": "ddd:010864077:mpeg21:p003"
+      }
+    ]
+  },
+  {
+    "id": "ddd:010477147:mpeg21:a0046",
+    "paper": "De nieuwsgier",
+    "date": "1953-02-10",
+    "page": "2",
+    "scan": "ddd:010477147:mpeg21:p002",
+    "people": [
+      3
+    ],
+    "title": "A physician’s examination",
+    "box": [
+      1740,
+      388,
+      300,
+      108
+    ],
+    "excerpt": "M. Soemarsono Sastrowardjojo",
+    "summary": "The University of Indonesia medical faculty reported that M. Soemarsono Sastrowardjojo passed the second examination for physicians.",
+    "note": "Possible match. The extra j in Sastrowardjojo is visible in print. The initial, given name, faculty and timing fit the 1951 candidate, but the report gives no birth date or relatives.",
+    "also": []
+  }
+]
+const dateFmt=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
+function published(a){return dateFmt.format(new Date(a.date))}
+function scanPath(a){return 'scans/'+a.scan.replaceAll(':','-')+'.jpg'}
+function cite(a){
+ return '<a href="https://resolver.kb.nl/resolve?urn='+a.id+'" target="_blank" rel="noopener noreferrer">'+a.paper+', '+published(a)+', p. '+a.page+' ↗</a> · <a href="'+scanPath(a)+'" target="_blank" rel="noopener">Full page</a>'
+}
+function newsLink(a,label=a.title){
+ return '<a class="newslink" href="#press-'+a.id+'">'+label+'</a>'
+}
+function pressList(items){
+ return items.map(a=>newsLink(a,'<time>'+published(a)+'</time> '+a.title)).join('')
+}
+function pressIntro(){
+ return '<article><small>Delpher · Dutch newspapers</small><h2>Two generations in medicine</h2>Follow Moewardi from medical school to his practice in Batavia, or explore three medical school reports that may document Soemarsono’s training.'+
+ '<p>Open a report for the Dutch clipping, an English summary and the evidence behind each identification. Dates below are publication dates.</p>'+
+ '<h3>Moewardi and Susilowati</h3>'+pressList(press.filter(a=>a.people.includes(13)))+
+ '<h3>Soemarsono</h3>'+pressList(press.filter(a=>a.people.includes(3)))+'</article>'
+}
+function clipping(a,box){
+ let [x,y,w,h]=box
+ return '<div class="cut" style="aspect-ratio:'+w+'/'+h+'"><img alt="Newspaper clipping from '+a.paper+' on '+published(a)+'" referrerpolicy="no-referrer" onerror="this.parentElement.outerHTML=\'<p>Scan unavailable. Use the Delpher link below to see the original.</p>\'" src="'+scanPath(a)+'" style="width:'+204800/w+'%;left:'+(-100*x/w)+'%;top:'+(-100*y/h)+'%"></div>'
+}
+function readNews(){
+ const a=press.find(x=>'#press-'+x.id===location.hash)
+ if(!a)return show(2)
+ const pos=press.indexOf(a)
+ results.innerHTML='';q.value=''
+ nav.innerHTML=tabs.map((x,i)=>'<button class="'+(i===2?'on':'')+'" onclick="show('+i+')">'+x+'</button>').join('')
+ main.innerHTML='<div class="bar"><button onclick="show(2)">All artifacts</button>'+
+ (pos?newsLink(press[pos-1],'← Earlier'):'')+'<small>'+(pos+1)+' / '+press.length+'</small>'+
+ (pos+1<press.length?newsLink(press[pos+1],'Later →'):'')+'</div><div class="reader"><section><small>'+published(a)+' · Page '+a.page+'</small><h2>'+a.title+'</h2>'+
+ '<div lang="nl" class="quote">'+a.excerpt+'</div><p>'+a.summary+'</p><p>'+a.note+'</p>'+a.people.map(btn).join(' ')+
+ '<hr><small>Newspaper sources</small><p>'+[a,...a.also].map(cite).join('<br>')+'</p></section>'+
+ '<section class="paper">'+clipping(a,a.box)+(a.second?'<p>Further down the same column</p>'+clipping(a,a.second):'')+
+ '<p>Scan via Delpher · KB, National Library of the Netherlands</p>'+cite(a)+'</section></div>'
+ window.scrollTo(0,0)
+}
+window.addEventListener('hashchange',readNews)
+
+function show(tab=0,id=person){
+window.scrollTo(0,0)
+if(location.hash.startsWith('#press-'))history.replaceState(null,'',location.pathname+location.search)
+
+person=id;results.innerHTML='';q.value='';
+nav.innerHTML=tabs.map((x,i)=>'<button class="'+(i===tab?'on':'')+'" onclick="show('+i+')">'+x+'</button>').join('');
+if(!tab){depth=Math.max(depth,1+Math.floor(Math.log2(id+1)));main.innerHTML='<div class=layout><section><div id=chart></div><div class=bar><select aria-label="Generations" onchange="depth=+this.value;if(person>=2**depth-1)person=0;draw()">'+[2,3,4,5].map(n=>'<option value="'+n+'" '+(depth===n?'selected':'')+'>'+n+' generations</option>').join('')+'</select><button onclick="scaleFan(-.5)">−</button><button onclick="zoom=1;draw()">Fit</button><button onclick="scaleFan(.5)">+</button></div><footer>Select a name to explore · Pale segments mark unknown ancestors</footer><div class=bar>'+newsLink(press.find(a=>a.second),'Read the 1939 wedding notice →')+'</div></section><aside></aside></div>';draw();return}
+let card=(title,body)=>'<article><h2>'+title+'</h2>'+body+'</article>';
+main.innerHTML=[
+'',
+card('The fourteen branches','The family’s Miro board lists these children of Sutedjo in order. Its spelling is preserved here.<ol>'+branches.map((x,i)=>'<li>'+x+(i===9?' · likely '+btn(3):i===0?' · '+sun+'<p>A <a href="https://resolver.kb.nl/resolve?urn=MMKB04:000144650:mpeg21:a0076">9 August 1927 report in Haagsche Courant</a> describes a lawyer named Mr. Soenario who worked in Madiun, studied in the Netherlands and became a leader of the Indonesian association. The details fit Sunario’s biography. The article itself cautions that its informant could not confirm the identification in the wider story.</p>':i===13?' · Sri Palupi (1934–2004), paired with Slamet Saroso K (1930–2018)':'')+'</li>').join('')+'</ol>'),
+pressIntro()+card('Ataswarin in the Pati archives','The closing paragraph of the district archive’s biography separates the two children of Suprapti from the five children of Susilowati. It names Ataswarin first in the second group. '+btn(6)+btn(14)+'<p>'+pati+' · '+tok+'</p>')+card('A family search in Solo','Pati describes descendants scattering flowers at Moewardi’s statue in the hospital grounds because the family had no known grave to visit. The biography records 13 September 1948 as the day he went to practise medicine despite a warning. This archive treats it as a disappearance, with the date of death unresolved. '+pati)+card('A clue in the spelling of Ina','The biography of Marina Joesoef connects Ina and Sumarsono to Aswin through Marina. It also names siblings Ariawan and Lisa Damayanti. This secondary account supports the family testimony but leaves Ina’s birth family unidentified. '+mar)+card('<i>Kembali ke Uteran</i>','Memoir attributed to '+btn(3)+'. Pandu holds a physical copy. No pages have been digitized here. The title page and any family charts could help resolve the spelling of his name and identify Inneke.')+card('Family Tree · Miro','Family-maintained outline of Sutedjo’s descendants. The readable text includes branch lists for Sunario and Palupi. Embedded images and the nested tree remain untranscribed.')+card('Family testimony','Pandu Sastrowardoyo supplied the first three generations and identified Dr. Moewardi as her great-grandfather.'),
+[['Around 1900','Sutejo reportedly adopts the name Sastrowardojo after civil service school. '+family],['1902','Sunario is born in Madiun. '+sun],['1907','Birth of '+btn(13)+moe],['1913','Mas Sastrowardojo moves to Jakenan to teach. '+pati],['1920–1924','Births of Suryono, Sumarsono and Subagio. '+family],['11 October 1939','The announced date for the wedding of Moewardi and Susilowati in Soekoredjo. '+tok,'1939-10-11'],['1945','Dr. Moewardi participates in events surrounding Indonesia’s proclamation of independence. '+moe],['September 1948','Moewardi disappears in Solo. '+pati],['Early 1960s','Sumarsono studies urology in Los Angeles and Leiden. '+mar],['1964','Presidential decree 190 recognizes Moewardi as a national independence hero. '+tok],['10 November 1988','The provincial hospital in Surakarta takes Moewardi’s name on Heroes Day. '+pati],['2008','Death of Sumarsono Sastrowardoyo. '+family],['2015','ANTARA profiles Aswin and his fellow Chaseiro musicians. '+ant]].concat(press.map(a=>[published(a),newsLink(a)+a.summary,a.date])).sort((a,b)=>String(a[2]||a[0].match(/\d{4}/)[0]).localeCompare(b[2]||b[0].match(/\d{4}/)[0])).map(x=>card(...x)).join(''),
+[['Sukorejo, Kendal','The wedding notice spells it Soekoredjo. '+newsLink(press.find(a=>a.second))],['Jakarta','The Batavia reception and the doctor’s practice shared an address, Djoharlaan 8. '+newsLink(press.find(a=>a.second))],['Surabaya','The 1941 promotion list from NIAS names M. Soemarsono Sastrowardojo. '+newsLink(press.find(a=>a.date==='1941-08-07'))],['Uteran, Geger, Madiun','Sutedjo served as wedana here. '+sun],['Madiun','Sunario lived with his grandfather while attending school. '+sun],['Randukuning, Pati','Birthplace of Dr. Moewardi. '+pati],['Jakenan, Pati','Mas Sastrowardojo taught here. '+pati],['Kudus','Moewardi attended the Dutch-language HIS school here. '+pati],['Los Angeles, California','Sumarsono trained in urology. '+mar],['Leiden, Netherlands','The family also lived here during his training. '+mar],['Surakarta','The city’s Dr. Moewardi hospital bears his name. '+moe]].map(([x,y])=>card(x,y+'<p>'+link('www.google.com/maps/search/?api=1&query='+encodeURIComponent(x+(x.includes('California')||x.includes('Netherlands')?'':', Java, Indonesia')),'View map')+'</p>')).join(''),
+card('Five generations in view','The fan traces fourteen people across four grandparent lines. Its longest proposed path runs from Pandu through Aswin, Soemarsono and Sutedjo to Sastrosentono. The maternal line runs through Ika, Ataswarin and Dr. Moewardi to Mas Sastrowardojo and Roepeni.<hr>Family testimony anchors the recent generations. Older paternal links rely on secondary accounts and a tentative spelling match. The 1939 wedding announcement gives the names of the couple, but no names for their parents. Inneke’s maiden name and the parents of Bambang Sarah remain unknown.<p>'+family+' · '+sun+' · '+pati+' · '+mar+'</p>')+card('Two families with a similar name','Pandu reports that the shared name was coincidental. Mas Sastrowardojo, the teacher from the Pati branch, and Sutedjo Sastrowardoyo, the official in the Madiun branch, belong to unrelated families in her account.<p>'+btn(27)+btn(7)+'</p>')+card('Beyond Sastrosentono','The Indonesian family entry names Mas Sastro Diwirjo of Sumoroto, his father Panji Mas Tedjo Kusumo (Demang Tengger), and his grandfather Adipati Malayakusuma. It names Mas Sastro Sentono as Diwirjo’s son, but appears to conflate Sentono and Sutedjo. Sunario’s biography distinguishes his father Sutejo from his grandfather Sastrosentono. Until a record resolves that discrepancy these names remain research leads outside the fan. '+indo+' · '+sun)][tab]}
+function scaleFan(d){zoom=Math.max(1,Math.min(4,zoom+d));draw()}
+function draw(){
+let polar=(r,a)=>[500-r*Math.cos(a),500-r*Math.sin(a)],s='<svg viewBox="0 0 1000 595" style="width:'+zoom*100+'%">';
+for(let k=1;k<depth;k++)for(let j=0;j<2**k;j++){
+let i=2**k-1+j,n=data[i],a=j*Math.PI/2**k,b=(j+1)*Math.PI/2**k,r=80+100*(k-1),R=r+100,[x,y]=polar(r+50,(a+b)/2),c=['#e3cfad','#bddac3','#c2d6e6','#e8c4bd'][Math.floor(j*4/2**k)];
+let words=({1:['dr. Aswin','Sastrowardoyo'],2:['Ika Sarawati','Sulandjari Sarah'],3:['Soemarsono'],4:['Inneke / Inna'],5:['Bambang','Sarah'],6:['Ataswarin','Moewardi'],7:['Sutedjo'],8:['Suyati'],13:['Dr. Moewardi'],14:['Susilowati'],27:['Mas','Sastrowardojo'],28:['Roepeni'],15:['Raden Mas','Sastrosentono']})[i]||[];
+s+='<g '+(n?'tabindex="0" role="button" aria-label="'+n[0]+'" onclick="show(0,'+i+')" onkeydown="if(event.key===\'Enter\')show(0,'+i+')"':'style="pointer-events:none"')+'><path class="'+(person===i?'selected':'')+'" fill="'+(n?c:'#ebeae1')+'" stroke="#faf9f1" stroke-width="2" d="M'+polar(r,a)+' A'+r+' '+r+' 0 0 1 '+polar(r,b)+' L'+polar(R,b)+' A'+R+' '+R+' 0 0 0 '+polar(R,a)+' Z"/>'+words.map((w,l)=>'<text text-anchor="middle" style="font-size:'+(k===4?12:15)+'px" x="'+x+'" y="'+(y+5+18*(l-(words.length-1)/2))+'">'+w+'</text>').join('')+'</g>'}
+document.querySelector('#chart').innerHTML=s+'<g onclick="show(0,0)"><circle cx="500" cy="500" r="76" fill="#24483e"/><text x="500" y="495" text-anchor="middle" style="fill:white;font-size:22px">Pandu</text><text x="500" y="518" text-anchor="middle" style="fill:white">Sastrowardoyo</text></g></svg>';
+let [name,role,info]=data[person];document.querySelector('aside').innerHTML='<small>'+role+'</small><h2>'+name+'</h2>'+info+'<hr><small>Immediate family</small><p>'+[Math.floor((person-1)/2),person*2+1,person*2+2].filter(i=>data[i]).map(btn).join('')+'</p><small>Sources</small><p>'+(refs[person]||['Pandu’s account']).join(' · ')+'</p>'
+const related=press.filter(a=>a.people.includes(person))
+if(related.length)document.querySelector('aside').innerHTML+='<hr><small>Newspaper records</small>'+pressList(related)
+}
+q.oninput=()=>{let v=q.value.trim().toLowerCase();results.innerHTML=v?data.map(([name],i)=>(name+({3:' Soemarsono Sastrowardojo Sastrowardjojo',4:' Ina',6:' Kamarijah',8:' Ratna',14:' Soesilowati'}[i]||'')+(['','','',' Sumarsono Sumarson','','','',' Sutejo Sastrowardojo'][i]||'')).toLowerCase().includes(v)?btn(i):'').join('')+press.filter(a=>[a.title,a.summary,a.excerpt,a.date].join(' ').toLowerCase().includes(v)).map(a=>newsLink(a)).join('')+(branches.some(x=>x.toLowerCase().includes(v))?'<button onclick="show(1)">Browse branches</button>':'')||'No matches':''};if(location.hash.startsWith('#press-'))readNews();else show()
+</script></html>
