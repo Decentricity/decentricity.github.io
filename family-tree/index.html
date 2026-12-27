@@ -13,18 +13,34 @@
 .quote{border-left:3px solid #ba9559;padding-left:14px;font:italic 19px/1.45 Georgia}
 #results .newslink{padding:10px;max-width:290px}aside .newslink time{display:block}
 @media(max-width:760px){.reader{display:block}.newslink time{display:block}.bar{font-size:14px}}
+
+.kinlink{display:inline-block;padding:8px 14px;margin:3px;border-radius:22px;font-size:14px;border:1px solid #c2d7cc;color:#214438;background:#edf5ee;text-decoration:none}
+.kinlink:hover,.kinlink:focus-visible{background:#24483e;color:white}
+.house{margin:20px 0 30px;padding:18px 0 0;border-top:1px solid #dddacc;--tint:#f1e3ce}
+.house.maternal{--tint:#e1ecf7}.house.uteran{--tint:#e1efdc}
+.house h2{text-align:center;font-size:26px}
+.parents,.members{text-align:center;display:flex;justify-content:center;align-items:center;flex-wrap:wrap}
+.parents:after{content:"";flex-basis:100%;height:22px;background:linear-gradient(#a0ac9f,#a0ac9f) center/1px 100% no-repeat}
+.members{background:var(--tint);padding:12px 4px;border-radius:16px}
+.members .kinlink{background:white;color:#214438}
+.members .kinlink:hover,.members .kinlink:focus-visible{background:#24483e;color:white}
+.house p,.names{font-size:14px;color:#506159}
+#results .kinlink{display:block;margin:4px}
+#results{max-width:92vw}
+.layout:has(aside .kinlink){align-items:start}
+@media(max-width:600px){.members>*,.parents>*{flex:1 0 90%}article{padding:16px}}
 </style>
 <header><div><strong>Family Tree</strong></div><div><input aria-label="Search family" placeholder="Search family…" type=search id=q><div id=results></div></div></header><nav></nav><main></main>
 <script>
 const data=[
-['Pandu Sastrowardoyo','Family historian','Pandu supplied the names of both parents and all four grandparents. Explore the family through the fan, or open Artifacts to read the family notices and medical school records in the Dutch press.'],
+['Pandu Sastrowardoyo','Family historian','Pandu traces her family through Aswin Sastrowardoyo and Ika Sarawati Sulandjari Sarah. The Indonesian family history lists her among the founders of Blockchain Zoo. Liputan6 profiled her role in the early Indonesian blockchain community in 2018.'],
 ['dr. Aswin Sastrowardoyo','Father','Son of Soemarsono and Inneke, also known as Inna.'],
 ['Ika Sarawati Sulandjari Sarah','Mother','Daughter of Bambang Sarah and Ataswarin Moewardi.'],
-['Soemarsono Sastrowardoyo','Paternal grandfather','The likely match for “Sumarson” in branch 10 of the family board and Sumarsono (1922–2008), physician and author of Kembali ke Uteran. The link to Sutedjo and Suyati is provisional.'],
+['Soemarsono Sastrowardoyo','Paternal grandfather','The likely match for “Sumarson” in branch 10 of the family board and Sumarsono (1922–2008), physician and author of Kembali ke Uteran. Both family histories list Sumarsono and the poet Subagio as sons of Sutejo. Pandu’s board places them in branches 10 and 11.'],
 ['Inneke / Inna','Paternal grandmother','Pandu recalls Iberian ancestry. Her maiden name, the region and the generations involved remain unknown.'],
-['Bambang Sarah','Maternal grandfather','Father of Ika Sarawati Sulandjari Sarah. His parents have yet to be identified.'],
+['Bambang Sarah','Maternal grandfather','Father of Ika, Nada, Fatmasari Diah Permata and Bambang Adhi Wijaya. His son also goes by Bambang. Pandu names the father as Bambang Sarah and distinguishes the two generations.'],
 ['Ataswarin Moewardi','Maternal grandmother','Mother of Ika. Pandu identified Dr. Moewardi as her great-grandfather in this branch.'],
-['Sutedjo Sastrowardoyo','Probable great-grandfather','Also recorded as Sutejo Sastrowardojo. Reportedly a wedana in Uteran, Geger, Madiun. The family board lists 14 branches.'],
+['Sutedjo Sastrowardoyo','Probable great-grandfather','Also recorded as Sutejo Sastrowardojo. Reportedly a wedana in Uteran, Geger, Madiun. The family board lists 14 branches. The language agency identifies the poet’s father as Sutejo, retired wedana of Uteran.'],
 ['Suyati Kartokusumo','Probable great-grandmother','A biography of Sunario names Suyati and Sutejo as his parents and describes a household of fourteen children.'],
 ,,,,['Dr. Moewardi','Maternal great-grandfather','Physician, STOVIA graduate and Indonesian national hero from Pati. Pandu confirms the great-grandfather relationship. His placement through Ataswarin follows the context of her account.'],
 ,['Raden Mas Sastrosentono','Possible great-great-grandfather','Reported father of Sutejo. Sunario’s biography describes his grandfather Sastrosentono as a retired cadastral official in Madiun.']
@@ -35,16 +51,84 @@ data[28]=['Roepeni','Maternal great-great-grandmother','Both Pati and Tokoh name
 data[13][2]='Born in Randukuning, Pati, on 30 January 1907. He attended school in Kudus and won a scholarship to STOVIA. His first marriage, to Suprapti, produced Sri Sejati and Adi. He later married Susilowati. He disappeared in Solo in September 1948. His family continued looking for him for decades.';
 data[6][2]='Pandu names Ataswarin Moewardi as Ika’s mother. The Pati archives list Ataswarin Kamarijah among the children of Moewardi and Susilowati. Tokoh also lists that name. The match rests on the distinctive given name and Pandu’s identification of her great-grandfather.';
 data[1][2]+=' In a 2015 report on Chaseiro, ANTARA identifies Aswin as a physician, singer and guitarist. The band took two letters of its name from Aswin, while the other six members each supplied one.';
-data[4][2]+=' A biography of Marina Joesoef uses Ina Sastrowardoyo and identifies Aswin as Marina’s brother. This gives us another spelling to search, but no birth surname or evidence for a specific Iberian country.';
+data[4][2]+=' Her daughter Marina Joesoef’s biography uses Ina Sastrowardoyo and identifies Aswin as Marina’s brother. This gives us another spelling to search, but no birth surname or evidence for a specific Iberian country.';
 data[3][2]+=' Marina Joesoef’s biography identifies her father as Dr. Sumarsono and her brother as Dr. Aswin W. Sastrowardoyo. It places the family in Los Angeles and Leiden during his urology training in the early 1960s.';
-data[8][2]+=' The same account also calls her Raden Ayu Ratna Suyati Sastrowardoyo. Sunario was the eldest child.';
+data[8][2]+=' The same account also calls her Raden Ayu Ratna Suyati Sastrowardoyo. Sunario was the eldest child. The language agency names the poet’s mother as Soejati. The spelling is preserved here alongside Suyati.';
 const branches='Sunario Sudibyo Sulasmi Sunardjo Susilowati Sunarti Sukanti Subekti Suryono Sumarson Subagio Sumarti Sumarsongko Palupi'.split(' ');
 const tabs=['Tree','Branches','Artifacts','Timeline','Places','Summary'],main=document.querySelector('main'),nav=document.querySelector('nav');
 let person=0,zoom=1,depth=5;
 const link=(url,label)=>'<a href="https://'+url+'">'+label+' ↗</a>',family=link('en.wikipedia.org/wiki/Sastrowardoyo_family','Sastrowardoyo family'),sun=link('id.wikipedia.org/wiki/Soenario','Sunario'),moe=link('id.wikipedia.org/wiki/Moewardi','Moewardi');
 const btn=i=>'<button onclick="show(0,'+i+')">'+data[i][0]+'</button>';
 const pati=link('dinasarpus.patikab.go.id/halaman/detail/dokter-moewardi--dokter-pejuang-dari-pati','Pati regency archives'),tok=link('tokoh.id/tokoh/pahlawan/dr-moewardi/','Tokoh Indonesia'),mar=link('en.wikipedia.org/wiki/Marina_Joesoef','Marina Joesoef biography'),ant=link('www.antaranews.com/berita/498593/cerita-tujuh-pemuda-chaseiro','ANTARA · Chaseiro'),indo=link('id.wikipedia.org/wiki/Keluarga_Sastrowardoyo','Indonesian family entry');
-const refs={1:['Pandu',ant,mar],3:['Pandu','Family board',mar,sun,family],4:['Pandu',mar],6:['Pandu',pati,tok],7:['Family board',sun,family],8:[sun],13:['Pandu',pati,tok],14:[pati,tok],15:[sun,family,indo],27:['Pandu’s account',pati,tok],28:[pati,tok]};
+const languageAgency=link('web.archive.org/web/20120523011530/http://pusatbahasa.kemdiknas.go.id/lamanv42/?q=node%2F1155','Badan Bahasa · 2009')
+const memorial=link('web.archive.org/web/20060919201438/http://www.hamline.edu/apakabar/basisdata/1995/12/19/0024.html','Kompas · 19 Dec 1995 (archived reprint)')
+const lontar=link('lontar.org/2020/04/06/ruminations-by-john-mcglynn-and-death-grows-more-intimate/','John McGlynn · Lontar, 2020')
+const dianBio=link('id.wikipedia.org/wiki/Dian_Sastrowardoyo','Dian’s biography')
+const panduBio=link('www.liputan6.com/tekno/read/3502675/pandu-sastrowardoyo-srikandi-di-balik-perkembangan-blockchain','Liputan6 · 4 May 2018')
+const kin={
+ marina:{name:'Marina Joesoef',role:'Paternal aunt',aliases:['Marina Sastrowardoyo','Marina Joesoef Sastrowardoyo'],text:'Marina is Aswin’s sister and a painter. Born Marina Sastrowardoyo, she uses her married surname professionally. Her biography recalls schooling in Santa Monica and Leiden during her father’s medical training.',sources:['Pandu',mar,family]},
+ yanti:{name:'Yanti Sastrowardoyo',role:'Paternal aunt',aliases:['Lisa Damayanti Sastrowardoyo'],text:'Pandu knows her father’s sister as Yanti and confirms that she is the Lisa Damayanti named in Marina’s biography.',sources:['Pandu',mar]},
+ iwan:{name:'Iwan Sastrowardoyo',role:'Paternal uncle',aliases:['Ariawan Sastrowardoyo','Ariawan Rusdianto Sastrowardoyo'],text:'Pandu confirms that her uncle Iwan is Ariawan, the brother named in Marina’s biography. Dian’s biography gives his full name as Ariawan Rusdianto Sastrowardoyo and records his death in 1995.',sources:['Pandu',mar,dianBio]},
+ nada:{name:'Nada',role:'Maternal aunt',aliases:['Nada Sarah'],text:'Nada is Ika’s sister. Pandu lists her by her given name and says the siblings sometimes use Sarah.',sources:['Pandu’s family account']},
+ fatmasari:{name:'Fatmasari Diah Permata',role:'Maternal aunt',aliases:['Fatmasari Diah Permata Sarah'],text:'Fatmasari Diah Permata is Ika’s sister. Pandu records Sarah as an occasional family name among the siblings.',sources:['Pandu’s family account']},
+ 'bambang-adhi-wijaya':{name:'Bambang Adhi Wijaya',role:'Maternal uncle',aliases:['Bambang Adhi Wijaya Sarah'],text:'Bambang Adhi Wijaya is Ika’s brother and the son of Bambang Sarah. Pandu records Sarah as an occasional family name among the siblings.',sources:['Pandu’s family account']},
+ soebagio:{name:'Soebagio Sastrowardoyo',role:'Paternal great-uncle · Poet',aliases:['Subagio Sastrowardoyo','Subagio Sastrowardojo','Soebagio Sastrowardojo','Pak Bagio'],text:'Soebagio was the younger brother of Pandu’s grandfather Soemarsono. Their names occupy consecutive places, 10 and 11, on the family board. Both family histories name Sutejo as their father. Indonesia’s language agency identifies the poet’s father as the retired wedana of Uteran and names his mother as Soejati.',
+ detail:'<h3>From Madiun to the airwaves</h3>Born in Madiun on 1 February 1924, Soebagio studied literature in Yogyakarta. In 1956 RRI advertised his writing alongside W. S. Rendra’s. His collection <i>Simphoni</i> appeared the next year. He completed an MA in comparative literature at Yale in 1963 and later taught at Flinders University in Adelaide.<h3>Pak Bagio at Lontar</h3>John McGlynn remembers inviting him to help establish a literary translation foundation in 1986. His essay includes a photograph of Soebagio, Sapardi Djoko Damono and McGlynn after one of their planning meetings. '+lontar+'<h3>Which year did he die?</h3>The 2009 language agency biography gives 1996. A <i>Kompas</i> memorial published in December 1995 already records his death in Jakarta on 18 July 1995. McGlynn also gives 1995. This archive follows the contemporary account.',sources:['Pandu','Family board',family,indo,languageAgency,memorial,lontar]},
+ sunario:{name:'Sunario Sastrowardoyo',role:'Paternal great-uncle · Diplomat',aliases:['Soenario Sastrowardoyo','Soenario'],text:'The eldest of fourteen children, Sunario studied law in Leiden and served as Indonesia’s foreign minister from 1953 to 1955. He led the Indonesian delegation to the 1955 Asian-African Conference in Bandung. A newspaper in 1954 describes Surjono as a brother of the foreign minister.',sources:['Family board',sun,family]},
+ suryono:{name:'Suryono Sastrowardoyo',role:'Paternal great-uncle · Diplomat',aliases:['Surjono Sastrowardojo','Surjono Sastrowardjojo'],text:'The ninth branch on the family board belongs to Suryono (1920–2000). The family histories list Singapore, Italy and Poland among his postings. Contemporary newspaper reports also point to a tour of the United States in 1954 and a diplomatic appointment in Mexico in 1957.',sources:['Family board',family,indo,sun]},
+ sudibyo:{name:'Sudibyo',role:'Second branch · Sutedjo’s children',aliases:['Soedibjo Sastrowardojo','Soedibio Sastrowardojo'],text:'The family board names Sudibyo immediately after Sunario. A similarly named law student appears in a 1926 examination list. A 1930 appointment notice records a legal official in Semarang. Neither notice identifies the parents, so these are research leads.',sources:['Family board']},
+ dian:{name:'Dian Sastrowardoyo',role:'Probable paternal first cousin',text:'Dian’s biography names Ariawan Rusdianto Sastrowardoyo as her father. Pandu identifies Iwan as Ariawan, Aswin’s brother. This places Dian and Pandu in the same generation. Both family histories name Sumarsono as Dian’s grandfather, although her own biography gives Sunario. This link remains provisional.',sources:[dianBio,family,indo,mar,'Pandu’s identification of Iwan']}
+}
+const groups=[
+ {id:'paternal',title:'Aswin and his siblings',parents:[3,4],members:[1,'marina','yanti','iwan'],note:'Pandu confirms that Yanti is Lisa Damayanti and Iwan is Ariawan. Both forms of each name lead to the same profile.'},
+ {id:'maternal',title:'Ika and her siblings',parents:[5,6],members:[2,'nada','fatmasari','bambang-adhi-wijaya'],note:'The siblings sometimes use Sarah. Bambang Sarah is their father. Bambang Adhi Wijaya is his son.'},
+ {id:'uteran',title:'Soemarsono and his siblings',parents:[7,8],members:['sunario','sudibyo','suryono',3,'soebagio'],note:'Five of the fourteen branches have profiles here. The complete list from the family board follows below.'}
+]
+const profileLink=(id,label)=>'<a class="kinlink" href="#relative-'+id+'">'+(label||kin[id].name)+'</a>'
+function kinButton(id){return typeof id==='number'?btn(id):profileLink(id)}
+function familyGroup(g){
+ return '<section class="house '+g.id+'"><h2>'+g.title+'</h2><div class="parents">'+g.parents.map(btn).join('')+'</div><div class="members">'+g.members.map(kinButton).join('')+'</div><p>'+g.note+'</p></section>'
+}
+function branchIndex(){
+ return '<article><small>Pandu’s family · Two generations of siblings</small>'+groups.map(familyGroup).join('')+'<small>Next generation</small><p>'+profileLink('iwan')+' → '+profileLink('dian')+'</p></article>'
+}
+function relativesOf(id){
+ const rows=groups.flatMap(g=>{
+  if(g.members.includes(id))return [[id===3?'Selected siblings':'Siblings',g.members.filter(n=>n!==id)]]
+  if(g.parents.includes(id))return [[id===7||id===8?'Other children with profiles':'Other children',g.members.filter(n=>typeof n==='string')]]
+  return []
+ })
+ if(id===0)rows.push(['Paternal aunts and uncle',['marina','yanti','iwan']],['Maternal aunts and uncle',['nada','fatmasari','bambang-adhi-wijaya']],['Paternal great-uncle',['soebagio']])
+ return rows.map(([title,ids])=>'<small>'+title+'</small><p>'+ids.map(kinButton).join('')+'</p>').join('')+
+ (rows.length?'<button onclick="show(1)">Browse family branches →</button>':'')
+}
+function relativeView(id){
+ const k=kin[id]
+ if(!k)return show(1)
+ window.scrollTo(0,0)
+ results.innerHTML='';q.value=''
+ renderArchiveTabs(1)
+ const g=groups.find(g=>g.members.includes(id))
+ const reports=press.filter(a=>a.people.includes(id))
+ const labels=g?.id==='maternal'?'Also searchable with Sarah':id==='sudibyo'?'Unconfirmed newspaper matches':'Also recorded as'
+ const related=g?'<h3>Parents</h3>'+g.parents.map(btn).join('')+'<h3>'+(g.id==='uteran'?'Siblings with profiles':'Siblings')+'</h3>'+g.members.filter(i=>i!==id).map(kinButton).join(''):'<h3>Father</h3>'+profileLink('iwan')
+ main.innerHTML='<article><button onclick="show(1)">← All branches</button><p><small>'+k.role+'</small></p><h2>'+k.name+'</h2>'+
+ (k.aliases?'<p class="names">'+labels+' · '+k.aliases.join(' · ')+'</p>':'')+
+ '<p>'+k.text+'</p>'+related+(id==='iwan'?'<h3>Daughter · provisional link</h3>'+profileLink('dian'):'')+
+ (reports.length?'<h3>Newspaper records</h3>'+pressList(reports):'')+(k.detail||'')+
+ '<hr><small>Sources</small><p>'+k.sources.join(' · ')+'</p></article>'
+}
+function renderArchiveTabs(tab){
+ nav.innerHTML=tabs.map((x,i)=>'<button class="'+(i===tab?'on':'')+'" onclick="show('+i+')">'+x+'</button>').join('')
+}
+function route(){
+ const hash=location.hash
+ if(hash.startsWith('#relative-')&&Object.hasOwn(kin,hash.slice(10)))return relativeView(hash.slice(10))
+ if(hash.startsWith('#press-'))return readNews()
+ show(hash==='#branches'?1:0)
+}
+
+const refs={0:['Pandu',indo,panduBio],1:['Pandu',ant,mar],3:['Pandu','Family board',mar,sun,family,indo],4:['Pandu',mar],6:['Pandu',pati,tok],7:['Family board',sun,family,indo,languageAgency],8:[sun,languageAgency],13:['Pandu',pati,tok],14:[pati,tok],15:[sun,family,indo],27:['Pandu’s account',pati,tok],28:[pati,tok]};
 const press=[
   {
     "id": "ddd:011072465:mpeg21:a0104",
@@ -369,6 +453,147 @@ const press=[
     "also": []
   }
 ]
+press.push(...[
+  {
+    "id": "ddd:010220579:mpeg21:a0178",
+    "paper": "Het nieuws van den dag voor Nederlandsch-Indië",
+    "date": "1926-05-15",
+    "page": "18",
+    "scan": "ddd:010220579:mpeg21:p018",
+    "people": [
+      "sudibyo"
+    ],
+    "title": "A law school list names Soedibjo",
+    "box": [
+      530,
+      2192,
+      498,
+      222
+    ],
+    "excerpt": "Uitslagen Eindexamen Rechtsschool",
+    "summary": "A law school final examination list includes Soedibjo Sastrowardojo. The names are in alphabetical order.",
+    "note": "Possible match to Sudibyo, the second name on the family board. The list gives no parents, so the identification remains open. A 1930 notice places a similarly named legal official at the courts in Semarang.",
+    "also": [
+      {
+        "id": "ddd:010279503:mpeg21:a0102",
+        "paper": "De Indische courant",
+        "date": "1930-07-02",
+        "page": "7",
+        "scan": "ddd:010279503:mpeg21:p007"
+      }
+    ]
+  },
+  {
+    "id": "ddd:011208951:mpeg21:a0025",
+    "paper": "De vrije pers",
+    "date": "1954-11-17",
+    "page": "1",
+    "scan": "ddd:011208951:mpeg21:p001",
+    "people": [
+      "suryono",
+      "sunario"
+    ],
+    "title": "The foreign minister’s brother in America",
+    "box": [
+      1776,
+      872,
+      248,
+      110
+    ],
+    "excerpt": "een broer van de minister van Buitenlandse Zaken",
+    "summary": "De Vrije Pers reports that Surjono Sastrowardjojo, a brother of the foreign minister, was touring the United States to study election campaigning.",
+    "note": "Soenario served as Indonesia’s foreign minister in 1954. The kinship description supports the identification of Surjono as his brother Suryono, despite the extra j in the printed surname.",
+    "also": []
+  },
+  {
+    "id": "ddd:010478591:mpeg21:a0040",
+    "paper": "De nieuwsgier",
+    "date": "1956-04-12",
+    "page": "2",
+    "scan": "ddd:010478591:mpeg21:p002",
+    "people": [
+      "soebagio"
+    ],
+    "title": "Soebagio and Rendra on Indonesian radio",
+    "box": [
+      310,
+      1734,
+      284,
+      354
+    ],
+    "excerpt": "Studentenliteratuur over RRI",
+    "summary": "Radio Republik Indonesia scheduled a student literature program in memory of Chairil Anwar. The notice pairs Subagio Sastrowardojo with W. S. Rendra, both from the faculty of letters in Yogyakarta.",
+    "note": "The broadcast was scheduled for 7:20–8 p.m. on 12 April 1956, a year before the publication of Simphoni. Two papers advertised the same program. The notices say it featured their writing, without specifying who read it.",
+    "also": [
+      {
+        "id": "ddd:010896410:mpeg21:a0055",
+        "paper": "Algemeen Indisch dagblad",
+        "date": "1956-04-12",
+        "page": "2",
+        "scan": "ddd:010896410:mpeg21:p002"
+      }
+    ]
+  },
+  {
+    "id": "ddd:010475928:mpeg21:a0002",
+    "paper": "Het nieuwsblad voor Sumatra",
+    "date": "1957-11-25",
+    "page": "1",
+    "scan": "ddd:010475928:mpeg21:p001",
+    "people": [
+      "suryono"
+    ],
+    "title": "A diplomatic post in Mexico",
+    "box": [
+      312,
+      2110,
+      290,
+      223
+    ],
+    "excerpt": "Zaakgelastigde in Mexico",
+    "summary": "Het Nieuwsblad voor Sumatra reports that Surjono Sastrowardojo took up his duties as Indonesia’s chargé d’affaires in Mexico, succeeding Abdul Muis in the post.",
+    "note": "This likely adds Mexico to the postings listed in the family histories. Both newspapers identify the diplomat by name and office. Neither names his parents.",
+    "also": [
+      {
+        "id": "ddd:010895926:mpeg21:a0024",
+        "paper": "Algemeen Indisch dagblad",
+        "date": "1957-11-23",
+        "page": "2",
+        "scan": "ddd:010895926:mpeg21:p002"
+      }
+    ]
+  },
+  {
+    "id": "ddd:010567130:mpeg21:a0065",
+    "paper": "Leeuwarder courant",
+    "date": "1989-12-04",
+    "page": "2",
+    "scan": "ddd:010567130:mpeg21:p002",
+    "people": [
+      "soebagio"
+    ],
+    "title": "Three poets on Dutch radio",
+    "box": [
+      1172,
+      1078,
+      566,
+      610
+    ],
+    "excerpt": "Op NCRV-radio hele maand veel Indonesië",
+    "summary": "The Dutch radio program Literama scheduled interviews with Toeti Heraty, Subagio Sastrowardojo and Linus Suryadi for 26 December 1989. The series marked forty years since Dutch recognition of Indonesian independence.",
+    "note": "The interview listing is in the right-hand column under the headline. Compare it with the 1956 listing, when Soebagio was still a student in Yogyakarta.",
+    "also": [
+      {
+        "id": "ddd:011018639:mpeg21:a0468",
+        "paper": "Nieuwsblad van het Noorden",
+        "date": "1989-12-02",
+        "page": "19",
+        "scan": "ddd:011018639:mpeg21:p019"
+      }
+    ]
+  }
+])
+press.sort((a,b)=>a.date.localeCompare(b.date))
 const dateFmt=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
 function published(a){return dateFmt.format(new Date(a.date))}
 function scanPath(a){return 'scans/'+a.scan.replaceAll(':','-')+'.jpg'}
@@ -382,10 +607,11 @@ function pressList(items){
  return items.map(a=>newsLink(a,'<time>'+published(a)+'</time> '+a.title)).join('')
 }
 function pressIntro(){
- return '<article><small>Delpher · Dutch newspapers</small><h2>Two generations in medicine</h2>Follow Moewardi from medical school to his practice in Batavia, or explore three medical school reports that may document Soemarsono’s training.'+
+ return '<article><small>Delpher · Dutch newspapers</small><h2>Family in the newspapers</h2>Explore family notices, medical training, literature, law and diplomacy in the Dutch-language press.'+
  '<p>Open a report for the Dutch clipping, an English summary and the evidence behind each identification. Dates below are publication dates.</p>'+
  '<h3>Moewardi and Susilowati</h3>'+pressList(press.filter(a=>a.people.includes(13)))+
- '<h3>Soemarsono</h3>'+pressList(press.filter(a=>a.people.includes(3)))+'</article>'
+ '<h3>Soemarsono</h3>'+pressList(press.filter(a=>a.people.includes(3)))+
+ ['soebagio','suryono','sudibyo'].map(id=>'<h3>'+kin[id].name+(id==='sudibyo'?' · possible match':'')+'</h3>'+pressList(press.filter(a=>a.people.includes(id)))).join('')+'</article>'
 }
 function clipping(a,box){
  let [x,y,w,h]=box
@@ -396,33 +622,34 @@ function readNews(){
  if(!a)return show(2)
  const pos=press.indexOf(a)
  results.innerHTML='';q.value=''
- nav.innerHTML=tabs.map((x,i)=>'<button class="'+(i===2?'on':'')+'" onclick="show('+i+')">'+x+'</button>').join('')
+ renderArchiveTabs(2)
  main.innerHTML='<div class="bar"><button onclick="show(2)">All artifacts</button>'+
  (pos?newsLink(press[pos-1],'← Earlier'):'')+'<small>'+(pos+1)+' / '+press.length+'</small>'+
  (pos+1<press.length?newsLink(press[pos+1],'Later →'):'')+'</div><div class="reader"><section><small>'+published(a)+' · Page '+a.page+'</small><h2>'+a.title+'</h2>'+
- '<div lang="nl" class="quote">'+a.excerpt+'</div><p>'+a.summary+'</p><p>'+a.note+'</p>'+a.people.map(btn).join(' ')+
+ '<div lang="nl" class="quote">'+a.excerpt+'</div><p>'+a.summary+'</p><p>'+a.note+'</p>'+a.people.map(kinButton).join(' ')+
  '<hr><small>Newspaper sources</small><p>'+[a,...a.also].map(cite).join('<br>')+'</p></section>'+
  '<section class="paper">'+clipping(a,a.box)+(a.second?'<p>Further down the same column</p>'+clipping(a,a.second):'')+
  '<p>Scan via Delpher · KB, National Library of the Netherlands</p>'+cite(a)+'</section></div>'
  window.scrollTo(0,0)
 }
-window.addEventListener('hashchange',readNews)
+window.addEventListener('hashchange',route)
 
 function show(tab=0,id=person){
 window.scrollTo(0,0)
-if(location.hash.startsWith('#press-'))history.replaceState(null,'',location.pathname+location.search)
+const next=tab===1?'#branches':''
+if(location.hash!==next)history.replaceState(null,'',location.pathname+location.search+next)
 
 person=id;results.innerHTML='';q.value='';
-nav.innerHTML=tabs.map((x,i)=>'<button class="'+(i===tab?'on':'')+'" onclick="show('+i+')">'+x+'</button>').join('');
+renderArchiveTabs(tab);
 if(!tab){depth=Math.max(depth,1+Math.floor(Math.log2(id+1)));main.innerHTML='<div class=layout><section><div id=chart></div><div class=bar><select aria-label="Generations" onchange="depth=+this.value;if(person>=2**depth-1)person=0;draw()">'+[2,3,4,5].map(n=>'<option value="'+n+'" '+(depth===n?'selected':'')+'>'+n+' generations</option>').join('')+'</select><button onclick="scaleFan(-.5)">−</button><button onclick="zoom=1;draw()">Fit</button><button onclick="scaleFan(.5)">+</button></div><footer>Select a name to explore · Pale segments mark unknown ancestors</footer><div class=bar>'+newsLink(press.find(a=>a.second),'Read the 1939 wedding notice →')+'</div></section><aside></aside></div>';draw();return}
 let card=(title,body)=>'<article><h2>'+title+'</h2>'+body+'</article>';
 main.innerHTML=[
 '',
-card('The fourteen branches','The family’s Miro board lists these children of Sutedjo in order. Its spelling is preserved here.<ol>'+branches.map((x,i)=>'<li>'+x+(i===9?' · likely '+btn(3):i===0?' · '+sun+'<p>A <a href="https://resolver.kb.nl/resolve?urn=MMKB04:000144650:mpeg21:a0076">9 August 1927 report in Haagsche Courant</a> describes a lawyer named Mr. Soenario who worked in Madiun, studied in the Netherlands and became a leader of the Indonesian association. The details fit Sunario’s biography. The article itself cautions that its informant could not confirm the identification in the wider story.</p>':i===13?' · Sri Palupi (1934–2004), paired with Slamet Saroso K (1930–2018)':'')+'</li>').join('')+'</ol>'),
-pressIntro()+card('Ataswarin in the Pati archives','The closing paragraph of the district archive’s biography separates the two children of Suprapti from the five children of Susilowati. It names Ataswarin first in the second group. '+btn(6)+btn(14)+'<p>'+pati+' · '+tok+'</p>')+card('A family search in Solo','Pati describes descendants scattering flowers at Moewardi’s statue in the hospital grounds because the family had no known grave to visit. The biography records 13 September 1948 as the day he went to practise medicine despite a warning. This archive treats it as a disappearance, with the date of death unresolved. '+pati)+card('A clue in the spelling of Ina','The biography of Marina Joesoef connects Ina and Sumarsono to Aswin through Marina. It also names siblings Ariawan and Lisa Damayanti. This secondary account supports the family testimony but leaves Ina’s birth family unidentified. '+mar)+card('<i>Kembali ke Uteran</i>','Memoir attributed to '+btn(3)+'. Pandu holds a physical copy. No pages have been digitized here. The title page and any family charts could help resolve the spelling of his name and identify Inneke.')+card('Family Tree · Miro','Family-maintained outline of Sutedjo’s descendants. The readable text includes branch lists for Sunario and Palupi. Embedded images and the nested tree remain untranscribed.')+card('Family testimony','Pandu Sastrowardoyo supplied the first three generations and identified Dr. Moewardi as her great-grandfather.'),
-[['Around 1900','Sutejo reportedly adopts the name Sastrowardojo after civil service school. '+family],['1902','Sunario is born in Madiun. '+sun],['1907','Birth of '+btn(13)+moe],['1913','Mas Sastrowardojo moves to Jakenan to teach. '+pati],['1920–1924','Births of Suryono, Sumarsono and Subagio. '+family],['11 October 1939','The announced date for the wedding of Moewardi and Susilowati in Soekoredjo. '+tok,'1939-10-11'],['1945','Dr. Moewardi participates in events surrounding Indonesia’s proclamation of independence. '+moe],['September 1948','Moewardi disappears in Solo. '+pati],['Early 1960s','Sumarsono studies urology in Los Angeles and Leiden. '+mar],['1964','Presidential decree 190 recognizes Moewardi as a national independence hero. '+tok],['10 November 1988','The provincial hospital in Surakarta takes Moewardi’s name on Heroes Day. '+pati],['2008','Death of Sumarsono Sastrowardoyo. '+family],['2015','ANTARA profiles Aswin and his fellow Chaseiro musicians. '+ant]].concat(press.map(a=>[published(a),newsLink(a)+a.summary,a.date])).sort((a,b)=>String(a[2]||a[0].match(/\d{4}/)[0]).localeCompare(b[2]||b[0].match(/\d{4}/)[0])).map(x=>card(...x)).join(''),
-[['Sukorejo, Kendal','The wedding notice spells it Soekoredjo. '+newsLink(press.find(a=>a.second))],['Jakarta','The Batavia reception and the doctor’s practice shared an address, Djoharlaan 8. '+newsLink(press.find(a=>a.second))],['Surabaya','The 1941 promotion list from NIAS names M. Soemarsono Sastrowardojo. '+newsLink(press.find(a=>a.date==='1941-08-07'))],['Uteran, Geger, Madiun','Sutedjo served as wedana here. '+sun],['Madiun','Sunario lived with his grandfather while attending school. '+sun],['Randukuning, Pati','Birthplace of Dr. Moewardi. '+pati],['Jakenan, Pati','Mas Sastrowardojo taught here. '+pati],['Kudus','Moewardi attended the Dutch-language HIS school here. '+pati],['Los Angeles, California','Sumarsono trained in urology. '+mar],['Leiden, Netherlands','The family also lived here during his training. '+mar],['Surakarta','The city’s Dr. Moewardi hospital bears his name. '+moe]].map(([x,y])=>card(x,y+'<p>'+link('www.google.com/maps/search/?api=1&query='+encodeURIComponent(x+(x.includes('California')||x.includes('Netherlands')?'':', Java, Indonesia')),'View map')+'</p>')).join(''),
-card('Five generations in view','The fan traces fourteen people across four grandparent lines. Its longest proposed path runs from Pandu through Aswin, Soemarsono and Sutedjo to Sastrosentono. The maternal line runs through Ika, Ataswarin and Dr. Moewardi to Mas Sastrowardojo and Roepeni.<hr>Family testimony anchors the recent generations. Older paternal links rely on secondary accounts and a tentative spelling match. The 1939 wedding announcement gives the names of the couple, but no names for their parents. Inneke’s maiden name and the parents of Bambang Sarah remain unknown.<p>'+family+' · '+sun+' · '+pati+' · '+mar+'</p>')+card('Two families with a similar name','Pandu reports that the shared name was coincidental. Mas Sastrowardojo, the teacher from the Pati branch, and Sutedjo Sastrowardoyo, the official in the Madiun branch, belong to unrelated families in her account.<p>'+btn(27)+btn(7)+'</p>')+card('Beyond Sastrosentono','The Indonesian family entry names Mas Sastro Diwirjo of Sumoroto, his father Panji Mas Tedjo Kusumo (Demang Tengger), and his grandfather Adipati Malayakusuma. It names Mas Sastro Sentono as Diwirjo’s son, but appears to conflate Sentono and Sutedjo. Sunario’s biography distinguishes his father Sutejo from his grandfather Sastrosentono. Until a record resolves that discrepancy these names remain research leads outside the fan. '+indo+' · '+sun)][tab]}
+branchIndex()+card('The fourteen branches','The family’s Miro board lists these children of Sutedjo in order. Its spelling is preserved here.<ol>'+branches.map((x,i)=>'<li>'+x+(i===9?' · '+btn(3):i===1?profileLink('sudibyo','Law records'):i===8?profileLink('suryono'):i===10?profileLink('soebagio'):i===0?' · '+profileLink('sunario')+sun+'<p>A <a href="https://resolver.kb.nl/resolve?urn=MMKB04:000144650:mpeg21:a0076">9 August 1927 report in Haagsche Courant</a> describes a lawyer named Mr. Soenario who worked in Madiun, studied in the Netherlands and became a leader of the Indonesian association. The details fit Sunario’s biography. The article itself cautions that its informant could not confirm the identification in the wider story.</p>':i===13?' · Sri Palupi (1934–2004), paired with Slamet Saroso K (1930–2018)':'')+'</li>').join('')+'</ol>'),
+pressIntro()+card('Ataswarin in the Pati archives','The closing paragraph of the district archive’s biography separates the two children of Suprapti from the five children of Susilowati. It names Ataswarin first in the second group. '+btn(6)+btn(14)+'<p>'+pati+' · '+tok+'</p>')+card('A family search in Solo','Pati describes descendants scattering flowers at Moewardi’s statue in the hospital grounds because the family had no known grave to visit. The biography records 13 September 1948 as the day he went to practise medicine despite a warning. This archive treats it as a disappearance, with the date of death unresolved. '+pati)+card('A clue in the spelling of Ina','The biography of Marina Joesoef connects Ina and Sumarsono to Aswin through Marina. Pandu confirms that Ariawan and Lisa Damayanti are the siblings she knows as Iwan and Yanti. The account leaves Ina’s birth family unidentified. '+mar)+card('<i>Kembali ke Uteran</i>','Memoir attributed to '+btn(3)+'. Pandu holds a physical copy. No pages have been digitized here. The title page and any family charts could help resolve the spelling of his name and identify Inneke.')+card('Family Tree · Miro','Family-maintained outline of Sutedjo’s descendants. The readable text includes branch lists for Sunario and Palupi. Embedded images and the nested tree remain untranscribed.')+card('Family testimony','Pandu Sastrowardoyo supplied the first three generations and identified Dr. Moewardi as her great-grandfather.'),
+[['Around 1900','Sutejo reportedly adopts the name Sastrowardojo after civil service school. '+family],['1902','Sunario is born in Madiun. '+sun],['1907','Birth of '+btn(13)+moe],['1913','Mas Sastrowardojo moves to Jakenan to teach. '+pati],['1920','Birth of '+profileLink('suryono')+' '+family],['1922','Birth of '+btn(3)+family],['1 February 1924','Born in Madiun, '+profileLink('soebagio')+' would study literature in Yogyakarta. '+languageAgency,'1924-02-01'],['11 October 1939','The announced date for the wedding of Moewardi and Susilowati in Soekoredjo. '+tok,'1939-10-11'],['1945','Dr. Moewardi participates in events surrounding Indonesia’s proclamation of independence. '+moe],['September 1948','Moewardi disappears in Solo. '+pati],['Early 1960s','Sumarsono studies urology in Los Angeles and Leiden. '+mar],['1957','Soebagio’s collection <i>Simphoni</i> appears in Yogyakarta. '+languageAgency],['1963','Soebagio earns his MA in comparative literature at Yale. '+languageAgency],['1986','John McGlynn remembers a planning meeting with Soebagio and Sapardi Djoko Damono for the Lontar Foundation. '+lontar],['18 July 1995','Soebagio dies in Jakarta at age 71. '+memorial,'1995-07-18'],['1964','Presidential decree 190 recognizes Moewardi as a national independence hero. '+tok],['10 November 1988','The provincial hospital in Surakarta takes Moewardi’s name on Heroes Day. '+pati],['2008','Death of Sumarsono Sastrowardoyo. '+family],['2015','ANTARA profiles Aswin and his fellow Chaseiro musicians. '+ant]].concat(press.map(a=>[published(a),newsLink(a)+a.summary,a.date])).sort((a,b)=>String(a[2]||a[0].match(/\d{4}/)[0]).localeCompare(b[2]||b[0].match(/\d{4}/)[0])).map(x=>card(...x)).join(''),
+[['Yogyakarta','Soebagio studied at Universitas Gadjah Mada and published his collection <i>Simphoni</i> here in 1957. '+languageAgency],['Sukorejo, Kendal','The wedding notice spells it Soekoredjo. '+newsLink(press.find(a=>a.second))],['Jakarta','The Batavia reception and the doctor’s practice shared an address, Djoharlaan 8. '+newsLink(press.find(a=>a.second))],['Surabaya','The 1941 promotion list from NIAS names M. Soemarsono Sastrowardojo. '+newsLink(press.find(a=>a.date==='1941-08-07'))],['Uteran, Geger, Madiun','Sutedjo served as wedana here. '+sun],['Madiun','Sunario lived with his grandfather while attending school. '+sun],['Randukuning, Pati','Birthplace of Dr. Moewardi. '+pati],['Jakenan, Pati','Mas Sastrowardojo taught here. '+pati],['Kudus','Moewardi attended the Dutch-language HIS school here. '+pati],['Los Angeles, California','Sumarsono trained in urology. '+mar],['Leiden, Netherlands','The family also lived here during his training. '+mar],['Surakarta','The city’s Dr. Moewardi hospital bears his name. '+moe]].map(([x,y])=>card(x,y+'<p>'+link('www.google.com/maps/search/?api=1&query='+encodeURIComponent(x+(x.includes('California')||x.includes('Netherlands')?'':', Java, Indonesia')),'View map')+'</p>')).join(''),
+card('Five generations in view','The fan traces fourteen people across four grandparent lines. Its longest proposed path runs from Pandu through Aswin, Soemarsono and Sutedjo to Sastrosentono. The maternal line runs through Ika, Ataswarin and Dr. Moewardi to Mas Sastrowardojo and Roepeni.<hr>Family testimony anchors the recent generations. The Branches view follows both parents’ siblings and the family of Soemarsono, including the poet Soebagio. The 1939 wedding announcement gives the names of the couple, but no names for their parents. Inneke’s maiden name and the parents of Bambang Sarah remain unknown.<p>'+family+' · '+sun+' · '+pati+' · '+mar+'</p>')+card('The Sastrowardoyo name','The English and Indonesian family histories trace the family to the Javanese <i>priyayi</i>, officials in the colonial administration. They interpret <i>sastra</i> and <i>wardaya</i> as “writings of the heart” and associate the surname with Sutejo’s graduation from civil service school around 1900. Both list Sunario, Suryono, Sumarsono and Subagio among his children. The accounts overlap and should be read as related summaries.<p>'+family+' · '+indo+'</p><p>'+profileLink('soebagio','Explore the poet’s branch')+'</p>')+card('Two families with a similar name','Pandu reports that the shared name was coincidental. Mas Sastrowardojo, the teacher from the Pati branch, and Sutedjo Sastrowardoyo, the official in the Madiun branch, belong to unrelated families in her account.<p>'+btn(27)+btn(7)+'</p>')+card('Beyond Sastrosentono','The Indonesian family entry names Mas Sastro Diwirjo of Sumoroto, his father Panji Mas Tedjo Kusumo (Demang Tengger), and his grandfather Adipati Malayakusuma. It names Mas Sastro Sentono as Diwirjo’s son, but appears to conflate Sentono and Sutedjo. Sunario’s biography distinguishes his father Sutejo from his grandfather Sastrosentono. Until a record resolves that discrepancy these names remain research leads outside the fan. '+indo+' · '+sun)][tab]}
 function scaleFan(d){zoom=Math.max(1,Math.min(4,zoom+d));draw()}
 function draw(){
 let polar=(r,a)=>[500-r*Math.cos(a),500-r*Math.sin(a)],s='<svg viewBox="0 0 1000 595" style="width:'+zoom*100+'%">';
@@ -431,9 +658,9 @@ let i=2**k-1+j,n=data[i],a=j*Math.PI/2**k,b=(j+1)*Math.PI/2**k,r=80+100*(k-1),R=
 let words=({1:['dr. Aswin','Sastrowardoyo'],2:['Ika Sarawati','Sulandjari Sarah'],3:['Soemarsono'],4:['Inneke / Inna'],5:['Bambang','Sarah'],6:['Ataswarin','Moewardi'],7:['Sutedjo'],8:['Suyati'],13:['Dr. Moewardi'],14:['Susilowati'],27:['Mas','Sastrowardojo'],28:['Roepeni'],15:['Raden Mas','Sastrosentono']})[i]||[];
 s+='<g '+(n?'tabindex="0" role="button" aria-label="'+n[0]+'" onclick="show(0,'+i+')" onkeydown="if(event.key===\'Enter\')show(0,'+i+')"':'style="pointer-events:none"')+'><path class="'+(person===i?'selected':'')+'" fill="'+(n?c:'#ebeae1')+'" stroke="#faf9f1" stroke-width="2" d="M'+polar(r,a)+' A'+r+' '+r+' 0 0 1 '+polar(r,b)+' L'+polar(R,b)+' A'+R+' '+R+' 0 0 0 '+polar(R,a)+' Z"/>'+words.map((w,l)=>'<text text-anchor="middle" style="font-size:'+(k===4?12:15)+'px" x="'+x+'" y="'+(y+5+18*(l-(words.length-1)/2))+'">'+w+'</text>').join('')+'</g>'}
 document.querySelector('#chart').innerHTML=s+'<g onclick="show(0,0)"><circle cx="500" cy="500" r="76" fill="#24483e"/><text x="500" y="495" text-anchor="middle" style="fill:white;font-size:22px">Pandu</text><text x="500" y="518" text-anchor="middle" style="fill:white">Sastrowardoyo</text></g></svg>';
-let [name,role,info]=data[person];document.querySelector('aside').innerHTML='<small>'+role+'</small><h2>'+name+'</h2>'+info+'<hr><small>Immediate family</small><p>'+[Math.floor((person-1)/2),person*2+1,person*2+2].filter(i=>data[i]).map(btn).join('')+'</p><small>Sources</small><p>'+(refs[person]||['Pandu’s account']).join(' · ')+'</p>'
+let [name,role,info]=data[person];document.querySelector('aside').innerHTML='<small>'+role+'</small><h2>'+name+'</h2>'+info+'<hr><small>Immediate family</small><p>'+[Math.floor((person-1)/2),person*2+1,person*2+2].filter(i=>data[i]).map(btn).join('')+'</p>'+relativesOf(person)+'<hr><small>Sources</small><p>'+(refs[person]||['Pandu’s account']).join(' · ')+'</p>'
 const related=press.filter(a=>a.people.includes(person))
 if(related.length)document.querySelector('aside').innerHTML+='<hr><small>Newspaper records</small>'+pressList(related)
 }
-q.oninput=()=>{let v=q.value.trim().toLowerCase();results.innerHTML=v?data.map(([name],i)=>(name+({3:' Soemarsono Sastrowardojo Sastrowardjojo',4:' Ina',6:' Kamarijah',8:' Ratna',14:' Soesilowati'}[i]||'')+(['','','',' Sumarsono Sumarson','','','',' Sutejo Sastrowardojo'][i]||'')).toLowerCase().includes(v)?btn(i):'').join('')+press.filter(a=>[a.title,a.summary,a.excerpt,a.date].join(' ').toLowerCase().includes(v)).map(a=>newsLink(a)).join('')+(branches.some(x=>x.toLowerCase().includes(v))?'<button onclick="show(1)">Browse branches</button>':'')||'No matches':''};if(location.hash.startsWith('#press-'))readNews();else show()
+q.oninput=()=>{let v=q.value.trim().toLowerCase();results.innerHTML=v?data.map(([name],i)=>(name+({3:' Soemarsono Sastrowardojo Sastrowardjojo',4:' Ina',6:' Kamarijah',8:' Ratna Soejati',14:' Soesilowati'}[i]||'')+(['','','',' Sumarsono Sumarson','','','',' Sutejo Sastrowardojo'][i]||'')).toLowerCase().includes(v)?btn(i):'').join('')+Object.entries(kin).filter(([id,k])=>[k.name,...(k.aliases||[])].some(s=>s.toLowerCase().includes(v))).map(([id])=>profileLink(id)).join('')+press.filter(a=>[a.title,a.summary,a.excerpt,a.date].join(' ').toLowerCase().includes(v)).map(a=>newsLink(a)).join('')+(branches.some(x=>x.toLowerCase().includes(v))?'<button onclick="show(1)">Browse branches</button>':'')||'No matches':''};route()
 </script></html>
