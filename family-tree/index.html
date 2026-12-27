@@ -77,7 +77,7 @@ const kin={
  sunario:{name:'Sunario Sastrowardoyo',role:'Paternal great-uncle · Diplomat',aliases:['Soenario Sastrowardoyo','Soenario'],text:'The eldest of fourteen children, Sunario studied law in Leiden and served as Indonesia’s foreign minister from 1953 to 1955. He led the Indonesian delegation to the 1955 Asian-African Conference in Bandung. A newspaper in 1954 describes Surjono as a brother of the foreign minister.',sources:['Family board',sun,family]},
  suryono:{name:'Suryono Sastrowardoyo',role:'Paternal great-uncle · Diplomat',aliases:['Surjono Sastrowardojo','Surjono Sastrowardjojo'],text:'The ninth branch on the family board belongs to Suryono (1920–2000). The family histories list Singapore, Italy and Poland among his postings. Contemporary newspaper reports also point to a tour of the United States in 1954 and a diplomatic appointment in Mexico in 1957.',sources:['Family board',family,indo,sun]},
  sudibyo:{name:'Sudibyo',role:'Second branch · Sutedjo’s children',aliases:['Soedibjo Sastrowardojo','Soedibio Sastrowardojo'],text:'The family board names Sudibyo immediately after Sunario. A similarly named law student appears in a 1926 examination list. A 1930 appointment notice records a legal official in Semarang. Neither notice identifies the parents, so these are research leads.',sources:['Family board']},
- dian:{name:'Dian Sastrowardoyo',role:'Probable paternal first cousin',text:'Dian’s biography names Ariawan Rusdianto Sastrowardoyo as her father. Pandu identifies Iwan as Ariawan, Aswin’s brother. This places Dian and Pandu in the same generation. Both family histories name Sumarsono as Dian’s grandfather, although her own biography gives Sunario. This link remains provisional.',sources:[dianBio,family,indo,mar,'Pandu’s identification of Iwan']}
+ dian:{name:'Dian Sastrowardoyo',role:'Paternal first cousin',aliases:['Dian Sastro'],text:'Pandu confirms that Dian is her cousin. Their fathers, Ariawan (Iwan) and Aswin, are brothers. Dian is an Indonesian actress and model.',detail:'<h3>Family sources</h3>Dian’s biography names Ariawan Rusdianto Sastrowardoyo as her father. It calls Sunario her grandfather, while both Sastrowardoyo family entries identify Sumarsono. The tree follows the family account through the brothers Iwan and Aswin to Soemarsono.',sources:['Pandu’s family account',dianBio,family,indo,mar]}
 }
 const groups=[
  {id:'paternal',title:'Aswin and his siblings',parents:[3,4],members:[1,'marina','yanti','iwan'],note:'Pandu confirms that Yanti is Lisa Damayanti and Iwan is Ariawan. Both forms of each name lead to the same profile.'},
@@ -98,7 +98,7 @@ function relativesOf(id){
   if(g.parents.includes(id))return [[id===7||id===8?'Other children with profiles':'Other children',g.members.filter(n=>typeof n==='string')]]
   return []
  })
- if(id===0)rows.push(['Paternal aunts and uncle',['marina','yanti','iwan']],['Maternal aunts and uncle',['nada','fatmasari','bambang-adhi-wijaya']],['Paternal great-uncle',['soebagio']])
+ if(id===0)rows.push(['Paternal aunts and uncle',['marina','yanti','iwan']],['Maternal aunts and uncle',['nada','fatmasari','bambang-adhi-wijaya']],['Paternal cousin',['dian']],['Paternal great-uncle',['soebagio']])
  return rows.map(([title,ids])=>'<small>'+title+'</small><p>'+ids.map(kinButton).join('')+'</p>').join('')+
  (rows.length?'<button onclick="show(1)">Browse family branches →</button>':'')
 }
@@ -111,10 +111,10 @@ function relativeView(id){
  const g=groups.find(g=>g.members.includes(id))
  const reports=press.filter(a=>a.people.includes(id))
  const labels=g?.id==='maternal'?'Also searchable with Sarah':id==='sudibyo'?'Unconfirmed newspaper matches':'Also recorded as'
- const related=g?'<h3>Parents</h3>'+g.parents.map(btn).join('')+'<h3>'+(g.id==='uteran'?'Siblings with profiles':'Siblings')+'</h3>'+g.members.filter(i=>i!==id).map(kinButton).join(''):'<h3>Father</h3>'+profileLink('iwan')
+ const related=g?'<h3>Parents</h3>'+g.parents.map(btn).join('')+'<h3>'+(g.id==='uteran'?'Siblings with profiles':'Siblings')+'</h3>'+g.members.filter(i=>i!==id).map(kinButton).join(''):'<h3>Father</h3>'+profileLink('iwan')+'<h3>First cousin</h3>'+btn(0)
  main.innerHTML='<article><button onclick="show(1)">← All branches</button><p><small>'+k.role+'</small></p><h2>'+k.name+'</h2>'+
  (k.aliases?'<p class="names">'+labels+' · '+k.aliases.join(' · ')+'</p>':'')+
- '<p>'+k.text+'</p>'+related+(id==='iwan'?'<h3>Daughter · provisional link</h3>'+profileLink('dian'):'')+
+ '<p>'+k.text+'</p>'+related+(id==='iwan'?'<h3>Daughter</h3>'+profileLink('dian'):'')+
  (reports.length?'<h3>Newspaper records</h3>'+pressList(reports):'')+(k.detail||'')+
  '<hr><small>Sources</small><p>'+k.sources.join(' · ')+'</p></article>'
 }
