@@ -371,8 +371,9 @@ const press=[
 ]
 const dateFmt=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
 function published(a){return dateFmt.format(new Date(a.date))}
+function scanPath(a){return 'scans/'+a.scan.replaceAll(':','-')+'.jpg'}
 function cite(a){
- return '<a href="https://resolver.kb.nl/resolve?urn='+a.id+'" target="_blank" rel="noopener noreferrer">'+a.paper+', '+published(a)+', p. '+a.page+' ↗</a>'
+ return '<a href="https://resolver.kb.nl/resolve?urn='+a.id+'" target="_blank" rel="noopener noreferrer">'+a.paper+', '+published(a)+', p. '+a.page+' ↗</a> · <a href="'+scanPath(a)+'" target="_blank" rel="noopener">Full page</a>'
 }
 function newsLink(a,label=a.title){
  return '<a class="newslink" href="#press-'+a.id+'">'+label+'</a>'
@@ -388,7 +389,7 @@ function pressIntro(){
 }
 function clipping(a,box){
  let [x,y,w,h]=box
- return '<div class="cut" style="aspect-ratio:'+w+'/'+h+'"><img alt="Newspaper clipping from '+a.paper+' on '+published(a)+'" referrerpolicy="no-referrer" onerror="this.parentElement.outerHTML=\'<p>Scan unavailable. Use the Delpher link below to see the original.</p>\'" src="https://www.delpher.nl/nl/api/downloadimage?id='+a.scan+':image&amp;w=2048" style="width:'+204800/w+'%;left:'+(-100*x/w)+'%;top:'+(-100*y/h)+'%"></div>'
+ return '<div class="cut" style="aspect-ratio:'+w+'/'+h+'"><img alt="Newspaper clipping from '+a.paper+' on '+published(a)+'" referrerpolicy="no-referrer" onerror="this.parentElement.outerHTML=\'<p>Scan unavailable. Use the Delpher link below to see the original.</p>\'" src="'+scanPath(a)+'" style="width:'+204800/w+'%;left:'+(-100*x/w)+'%;top:'+(-100*y/h)+'%"></div>'
 }
 function readNews(){
  const a=press.find(x=>'#press-'+x.id===location.hash)
