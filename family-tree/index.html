@@ -29,6 +29,23 @@
 #results{max-width:92vw}
 .layout:has(aside .kinlink){align-items:start}
 @media(max-width:600px){.members>*,.parents>*{flex:1 0 90%}article{padding:16px}}
+.collection-pair,.plates{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.collection-pair a,.plates a{display:flex;flex-direction:column;color:inherit;text-decoration:none;border:1px solid #d8d9cf;border-radius:12px;overflow:hidden;background:#faf9f1;padding-bottom:14px}
+.collection-pair img,.plates img{width:100%;height:176px;object-fit:cover;display:block}
+.collection-pair b,.plates b{font:22px/1.2 Georgia;padding:0 14px}
+.collection-pair b{margin-top:14px}
+.collection-pair span,.plates span{font:13px system-ui;color:#51695f;margin:5px 14px 0}
+.plates span{margin:13px 14px 6px}
+.collection-pair a:hover,.plates a:hover{border-color:#24483e;background:#edf5ee}
+.album{max-width:1020px}
+.album p{max-width:76ch}
+.plates{grid-template-columns:repeat(auto-fit,minmax(min(100%,216px),1fr))}
+.plates img{height:216px;object-fit:contain;background:#e9e6dc;padding:8px;box-sizing:border-box}
+.plate-reader{grid-template-columns:1.15fr 1fr}
+.plate-reader .paper{padding:18px;align-content:center}
+.plate-reader img{width:100%;height:auto;display:block;margin-bottom:10px;cursor:zoom-in;max-height:75vh;object-fit:contain}
+.plate-reader section{overflow-wrap:anywhere}
+@media(max-width:540px){.collection-pair{grid-template-columns:1fr}.plates{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.plates img{height:152px}.plates b{font-size:18px;padding:0 9px}.plates span{margin:8px 9px 4px}.plate-reader img{max-height:47vh}}
 </style>
 <header><div><strong>Family Tree</strong></div><div><input aria-label="Search family" placeholder="Search family…" type=search id=q><div id=results></div></div></header><nav></nav><main></main>
 <script>
@@ -70,14 +87,23 @@ const panduBio=link('www.liputan6.com/tekno/read/3502675/pandu-sastrowardoyo-sri
 const patiLineage=link('dinasarpus.patikab.go.id/halaman/detail/dokter-moewardi--dokter-pejuang-dari-pati#:~:text=Menurut%20silsilah','Pati archives · 6 November 2020')
 const jangkungMuseum=link('museum.kemenbud.go.id/museum/profile/museum+panti+pangrekso+kagungan+dalem+syeh+djangkung+panembahan+landoh','Ministry of Culture · Museum register')
 const jangkungTomb=link('www.laduni.id/post/read/40043/ziarah-di-makam-syekh-jangkung-sang-penyebar-islam-di-pati.html','Laduni · Saridin’s tomb')
+const laduniFamily=link('www.laduni.id/post/read/517034/biografi-syekh-jangkung-saridin-atau-raden-syarifuddin','Laduni · Family history, §§1.1–1.3')
+const roisStudy=link('eprints.walisongo.ac.id/id/eprint/3546/4/101311028_Bab3.pdf#page=1','Abdul Rois · UIN Walisongo, 2014, p. 42')
+const muriaSource=link('id.wikipedia.org/wiki/Sunan_Muria','Sunan Muria · Indonesian biography')
 const kin={
+ 'sunan-muria':{
+  name:'Sunan Muria',role:'Father of Mbah Jangkung in Pandu’s family account',aliases:['Raden Umar Said','Umar Said','Wali Songo'],
+  text:'Sunan Muria, also known as Raden Umar Said, is one of the Wali Songo, the nine saints remembered for spreading Islam in Java. Pandu identifies him as Mbah Jangkung’s father. Laduni’s lineage also names Raden Umar Said and Dewi Sujinah as Saridin’s parents.',
+  detail:'<h3>Two accounts of the relationship</h3><p>In his 2014 study of the Landoh shrine foundation, Abdul Rois names Syayid Abdullah Hasiq (Ki Ageng Keringan) as the father and Nyi Sujinah as the mother. He describes Raden Umar Said as raising Saridin. The study also mixes the names of two saints in that passage. The tree preserves Pandu’s identification and flags the disagreement.</p>',
+  sources:['Pandu’s account',laduniFamily,muriaSource,roisStudy]
+ },
  'mbah-jangkung':{
   name:'Mbah Jangkung',role:'Ancestor through Dr. Moewardi’s father',lineThrough:27,
-  aliases:['Sunan Jangkung','Saridin','Raden Saridin','Raden Sunan Landoh','Syeh Jangkung','Syekh Jangkung','Syech Jangkung','Syeh Djangkung','Panembahan Landoh'],
+  aliases:['Sunan Jangkung','Sèh Jangkung','Seh Jangkung','Raden Syarifuddin','Saridin','Raden Saridin','Raden Sunan Landoh','Syeh Jangkung','Syekh Jangkung','Syech Jangkung','Syeh Djangkung','Panembahan Landoh'],
   text:'Pandu identifies Sunan Jangkung as an ancestor of her great-grandfather Dr. Moewardi. The Pati regency archives trace the descent through Moewardi’s father, Mas Sastrowardojo, the schoolteacher in Jakenan. This is the Pati family on Pandu’s mother’s side.',
   detail:'<h3>What the biography says</h3><div class="quote" lang="id">“dari pihak ayah Moewardi masih keturunan langsung dari Raden Sunan Landoh atau Syeh Jangkung”</div><p>In English, the passage says that on his father’s side Moewardi was a direct descendant of Raden Sunan Landoh, also called Syeh Jangkung. The biography mentions a genealogy but gives no list of the intervening generations. The Indonesian Wikipedia biography repeats the account and cites the Pati page.</p>'+
-   '<h3>Landoh, Kayen, Pati</h3><p>Laduni identifies the Islamic teacher as Saridin and places his tomb in Landoh. The Ministry of Culture lists a museum behind the tomb, founded on 16 May 2016. Its account describes a <i>batu bancik wudhu</i>, a stone on which he is said to have stood to perform ritual washing.</p>'+jangkungMuseum+' · '+jangkungTomb,
-  sources:['Pandu’s account',patiLineage,moe]
+   '<h3>Landoh, Kayen, Pati</h3><p>Laduni identifies the Islamic teacher as Saridin and places his tomb in Landoh. The Ministry of Culture dates the museum behind the tomb to 16 May 2016. A local account gives 2004. See the gallery for both sources. Its account describes a <i>batu bancik wudhu</i>, a stone on which he is said to have stood to perform ritual washing.</p>'+jangkungMuseum+' · '+jangkungTomb,
+  sources:['Pandu’s account',patiLineage,moe,laduniFamily,roisStudy]
  },
  'ario-damar':{
   name:'Ario Damar',aliases:['Arya Damar'],role:'Reported ancestor through Dr. Moewardi’s mother',lineThrough:28,
@@ -141,10 +167,11 @@ function relativeView(id){
  const g=groups.find(g=>g.members.includes(id))
  const reports=press.filter(a=>a.people.includes(id))
  const labels=g?.id==='maternal'?'Also searchable with Sarah':id==='sudibyo'?'Unconfirmed newspaper matches':'Also recorded as'
- const related=k.lineThrough?patiPath(id):g?'<h3>Parents</h3>'+g.parents.map(btn).join('')+'<h3>'+(g.id==='uteran'?'Siblings with profiles':'Siblings')+'</h3>'+g.members.filter(i=>i!==id).map(kinButton).join(''):'<h3>Father</h3>'+profileLink('iwan')+'<h3>First cousin</h3>'+btn(0)+'<h3>Shared paternal grandfather</h3>'+btn(3)
+ const related=id==='sunan-muria'?'<h3>Son in the family account</h3>'+profileLink('mbah-jangkung')+patiPath('mbah-jangkung'):k.lineThrough?patiPath(id):g?'<h3>Parents</h3>'+g.parents.map(btn).join('')+'<h3>'+(g.id==='uteran'?'Siblings with profiles':'Siblings')+'</h3>'+g.members.filter(i=>i!==id).map(kinButton).join(''):'<h3>Father</h3>'+profileLink('iwan')+'<h3>First cousin</h3>'+btn(0)+'<h3>Shared paternal grandfather</h3>'+btn(3)
  main.innerHTML='<article><button onclick="show(1)">← All branches</button><p><small>'+k.role+'</small></p><h2>'+k.name+'</h2>'+
  (k.aliases?'<p class="names">'+labels+' · '+k.aliases.join(' · ')+'</p>':'')+
- '<p>'+k.text+'</p>'+related+(id==='iwan'?'<h3>Daughter</h3>'+profileLink('dian'):'')+
+ '<p>'+k.text+'</p>'+
+ (id==='mbah-jangkung'?galleryLink(id)+'<h3>Father in the family account</h3>'+profileLink('sunan-muria')+'<p>Pandu names Raden Umar Said, one of the Wali Songo. Laduni agrees. A study of the Landoh shrine describes him as the man who raised Saridin. See the father’s profile for both accounts.</p>':'')+related+(id==='iwan'?'<h3>Daughter</h3>'+profileLink('dian'):'')+
  (reports.length?'<h3>Newspaper records</h3>'+pressList(reports):'')+(k.detail||'')+
  '<hr><small>Sources</small><p>'+k.sources.join(' · ')+'</p></article>'
 }
@@ -153,6 +180,7 @@ function renderArchiveTabs(tab){
 }
 function route(){
  const hash=location.hash
+ if(hash.startsWith('#gallery-')||hash.startsWith('#artifact-'))return collectionView(hash)
  if(hash==='#wali-hadi')return show(0,23)
  if(hash==='#ina')return show(0,4)
  if(hash==='#origins')return originsView()
@@ -779,6 +807,99 @@ function newsLink(a,label=a.title){
 function pressList(items){
  return items.map(a=>newsLink(a,'<time>'+published(a)+'</time> '+a.title)).join('')
 }
+const aqwaStudy='eprints.walisongo.ac.id/id/eprint/7104/4/BAB%20III.pdf#page='
+const taufikStudy='digilib.uin-suka.ac.id/id/eprint/35072/1/14120092_BAB-I_V_DAFTAR-PUSTAKA.pdf#page='
+const taufikPlate=(page)=>link(taufikStudy+(page-57),'Feri Taufik · UIN Sunan Kalijaga, 2019 · p. '+page)
+const sehBook=link('www.sastra.org/katalog/judul?ti_id=1816','Yayasan Sastra Lestari · Catalogue 1816')
+const sehPart1=link('www.sastra.org/kisah-cerita-dan-kronikal/riwayat-dan-perjalanan/945-seh-jangkung-sumaatmaka-1931-1816-pupuh-01-12','Pupuh 1–12')
+const sehPart2=link('www.sastra.org/kisah-cerita-dan-kronikal/riwayat-dan-perjalanan/946-seh-jangkung-sumaatmaka-1931-1816-pupuh-13-26','Pupuh 13–26')
+const memorialCollections={
+ 'wali-hadi':{
+  name:'Wali Hadi',place:'Masjid Agung Kendal',profile:'#wali-hadi',
+  intro:'The banner on the mosque wall names Wali Hadi. A study of the mosque records when people visited his grave, and four district photographs follow the annual remembrance from 2016 to 2022. All these records postdate his death in 1930.',
+  items:[
+   {id:'kendal-2016',label:'13 July 2016',title:'His name on the banner',alt:'Green banner to the left of a column above the seated congregation in Kendal',
+    body:'Look above the speakers on the left. The lettering reads “HAUL WALI JOKO, WALI HADI…” with the end of the line hidden by a pillar. The next line names Masjid Agung Kendal. The district report also names Wali Syudjak as the third teacher commemorated that day.',
+    note:'The gathering took the form of a public religious lesson, or <i>pengajian umum</i>. The same report recalls that Wali Hadi once taught such lessons at this mosque.',source:kendalLife},
+   {id:'kendal-graves',label:'2017 · Page 60',title:'Where Wali Hadi taught and was buried',alt:'Page 60 of Nur Fahimatul Aqwa’s study describing the graves at Masjid Agung Kendal',
+    body:'Nur Fahimatul Aqwa describes two graves behind the mosque, those of Kiai Abu Sujak and Wali Hadi. Wali Joko’s grave is at the front, on the south side. This distinction matters when identifying photographs of the complex.',
+    note:'<div class="quote" lang="id">Semasa hidup, Wali Hadi merupakan pengisi pengajian di masjid ini.</div><p>During his lifetime, Wali Hadi led religious study at this mosque. The wording also appears in the 2016 district account, so the two texts may share a source.</p>',source:link(aqwaStudy+4,'Nur Fahimatul Aqwa · UIN Walisongo · p. 60')+' · '+kendalLife},
+   {id:'kendal-calendar',label:'2017 · Page 74',title:'The Friday Kliwon pilgrimage',alt:'Printed list of regular grave visits and annual observances at the mosque',
+    body:'Entry 3a lists visits to the graves of Wali Joko, Wali Hadi and Wali Abu Sudjak on <i>Jum’at Kliwon</i>. Friday and Kliwon coincide every 35 days as the seven-day week and five-day Javanese market cycle turn together.',
+    note:'Entry 4a lists the annual <i>haul</i> and Syawalan separately. The page preserves two rhythms of remembrance in the mosque’s 2017 programme.',source:link(aqwaStudy+18,'Nur Fahimatul Aqwa · UIN Walisongo · p. 74')},
+   {id:'kendal-appendix',label:'2017 · Photo appendix',title:'Two views of the public lesson',alt:'A thesis appendix with a drum rehearsal and two views of the memorial lesson under the banner',
+    body:'The upper-right and lower photographs carry the caption <i>Pengajian Umum Haul</i>. Both show the memorial banner. The upper-left image has a separate caption, <i>Latihan Terbang</i>, for a drum rehearsal.',
+    note:'The year refers to the study. The captions give no separate date for each exposure. Compare the clock, doorway and banner with the district photograph from 2016.',source:link('eprints.walisongo.ac.id/id/eprint/7104/8/LAMPIRAN.pdf#page=4','Nur Fahimatul Aqwa · UIN Walisongo · Appendix, image page 4')},
+   {id:'kendal-2018',label:'22 June 2018',title:'The gathering fills the courtyard',alt:'People seated under a canopy at the mosque with vendors and balloons at the edges',
+    body:'The Kendal district account places the gathering on the veranda and in the courtyard. Its photographer looked out across seated families, with sellers and balloons at the edge of the crowd.',
+    note:'The report names Mbah Wali Joko, Wali Hadi and Wali Abu Sujak together and identifies KH Sholiminidun from Salatiga as the invited speaker.',source:link('kendalkab.go.id/berita/bupati_mirna_dan_ribuan_warga_masyarakat_hadiri_haul_di_masjid_agung_kendal','Kendal Regency · 22 June 2018')},
+   {id:'kendal-2019',label:'12 June 2019',title:'A Syawal tradition',alt:'A woman at a microphone addresses the congregation inside the mosque',
+    body:'The wall clock and the wooden doorway reappear in a closer view of the gathering. Mosque administrator KH Makmun Amin explained that the community meets each Syawal to remember the three teachers.',
+    note:'He described the local custom of holding a public lesson, recalling how the teachers had passed on their knowledge.',source:kendalHaul},
+   {id:'kendal-2022',label:'9 May 2022',title:'Prayers at the mosque graves',alt:'Worshippers seated on a green carpet in prayer beside a railed grave enclosure',
+    body:'Kendal Regency published this photograph with its report on the joint remembrance. The report describes the group praying at the graves in the mosque grounds after the gathering.',
+    note:'The report does not identify which grave appears in this photograph. The image documents the visit to the complex.',source:kendalMemorial}
+  ]
+ },
+ 'mbah-jangkung':{
+  name:'Syeh Jangkung',place:'Landoh · Kayen, Pati',profile:'#relative-mbah-jangkung',
+  intro:'Two pages of Javanese print lead into a photographic walk through Landoh. The captions preserve the stories people tell about the objects. Their age and ownership remain open questions.',
+  items:[
+   {id:'seh-jangkung-i',label:'1931 · Bale Pustaka',title:'The missing genealogy',alt:'Javanese type on a sample page from the first half of Sèh Jangkung',
+    body:'The page shown is a Javanese-script sample from <i>Sèh Jangkung</i>, series no. 559. The catalogue credits Sumaatmaka. He signed the preface “Sumahatmaka” in Surakarta on 3 July 1930.',
+    note:'<div class="quote" lang="jv">sampun pogog, botên mawi purwaka tuwin sarasilahipun</div><p>In the preface on pp. 2–3, he explains that the text he obtained from Pati broke off and lacked an introduction and genealogy. He retold it in the style of Surakarta. The 1931 edition alone cannot settle who Saridin’s father was.</p>',source:sehBook+' · '+sehPart1+' · '+link('etd.repository.ugm.ac.id/penelitian/detail/17834','Luwiyanto’s 1996 study · UGM catalogue')},
+   {id:'seh-jangkung-ii',label:'1931 · Page 67',title:'The children in the Javanese story',alt:'Printed page 67 in Javanese script from the second half of Sèh Jangkung',
+    body:'This second sample is page 67. Further on, turn to <i>Gambuh</i>, canto 19, verses 2–10 on pp. 91–92. The narrator names Radèn Momok, Dyah Sunthi and Pangran Tirtakusuma. Momok was born to a woman from Pakeringan. The story links the other two children to Palembang and Cirebon.',
+    note:'Momok also appears in the first canto, verse 7. These are names to look for in a family genealogy. The story does not identify which branch leads to Dr. Moewardi.',source:sehBook+' · '+sehPart2},
+   {id:'landoh-gate',label:'2019 · Page 109',title:'The buffalo above the gateway',alt:'Photograph of the red entrance gate to the tomb complex with a buffalo head emblem',
+    body:'The entrance sign reads “Bumi Landoh Kawasan Makam Syeh Jangkung”. A buffalo head sits between the words. Feri Taufik photographed the gate for his study of Saridin’s place in the history of Java’s north coast.',
+    note:'The same animal appears in the subtitle of the 1931 book, <i>Cariyos Kêbo Landhoh</i>, the story of the buffalo of Landoh.',source:taufikPlate(109)+' · '+sehBook},
+   {id:'landoh-well',label:'2019 · Page 113',title:'The Tirto Usodo well',alt:'Photograph and caption showing the sheltered well at the north of the tomb complex',
+    body:'The caption places a well called Tirto Usodo on the north side of the site and attributes it to Mbah Saridin. Its name and position give visitors a precise landmark to look for.',
+    note:'The photograph records the structure as it appeared during the study. It gives no construction date.',source:taufikPlate(113)},
+   {id:'landoh-objects',label:'2019 · Page 114',title:'Prayer beads, a whip and buffalo remains',alt:'Two photographs of a caged display and a photograph of a museum cabinet at Landoh',
+    body:'The two upper photographs show remains that the museum tradition associates with Saridin’s buffalo. The bottom photograph shows a case of objects including large prayer beads and a whip. Taufik’s captions attribute the objects to Saridin.',
+    note:'The Ministry of Culture describes another object, the <i>batu bancik wudhu</i>, a stone on which he is said to have stood for ritual washing. The register dates the museum to 16 May 2016. A 2022 local report gives 2004. Neither source explains the difference.',source:taufikPlate(114)+' · '+jangkungMuseum+' · '+link('harianmuria.com/pati/menengok-museum-syekh-jangkung-sebagai-saksi-sejarah-dakwah-mbah-saridin/','Harian Muria · 19 September 2022')},
+   {id:'landoh-portraits',label:'2019 · Page 115',title:'Two painted portraits of Saridin',alt:'A museum cabinet above paintings of Saridin as a young man and as an older teacher',
+    body:'The first painting shows the young Saridin. The second depicts him later in life under the name Syeh Jangkung. The photograph above them shows a cabinet containing a blade that the caption associates with cutting trees.',
+    note:'The portraits show how people have imagined him at two ages. The captions give neither an artist nor a date and supply no evidence that either likeness was made during his lifetime.',source:taufikPlate(115)},
+   {id:'landoh-mushola',label:'2019 · Page 116',title:'The prayer hall at the tomb',alt:'Exterior and interior photographs of the prayer hall at the Saridin shrine',
+    body:'The final pair of photographs takes us from the front doors into the prayer space at the shrine. Taufik records its name as “Syigit Kalimasada”.',
+    note:'These images close the photographic appendix to his 2019 study. The publication date does not date the building.',source:taufikPlate(116)+' · '+jangkungTomb}
+  ]
+ }
+}
+const platePath=item=>'artefacts/'+item.id+'.jpg'
+const galleryLink=key=>'<a class="kinlink" href="#gallery-'+key+'">'+memorialCollections[key].name+' · View '+memorialCollections[key].items.length+' artifacts →</a>'
+function artifactIndex(){
+ return '<article><small>Kendal and Pati</small><h2>Family collections</h2><div class="collection-pair">'+Object.entries(memorialCollections).map(([key,c])=>
+  '<a href="#gallery-'+key+'"><img src="'+platePath(c.items[0])+'" alt=""><b>'+c.name+'</b><span>'+c.items.length+' artifacts →</span></a>').join('')+'</div></article>'
+}
+function collectionView(hash){
+ const key=Object.keys(memorialCollections).find(k=>hash==='#gallery-'+k||memorialCollections[k].items.some(a=>hash==='#artifact-'+a.id))
+ if(!key)return show(2)
+ const c=memorialCollections[key], pos=c.items.findIndex(a=>hash==='#artifact-'+a.id),item=c.items[pos]
+ const destination=(a,label)=>'<a class="kinlink" href="#artifact-'+a.id+'">'+label+'</a>'
+ renderArchiveTabs(2)
+ results.innerHTML='';q.value=''
+ const profile='<a class="kinlink" href="'+c.profile+'">'+c.name+' · Profile</a>'
+ if(!item){
+  main.innerHTML='<article class="album"><div class="bar"><button onclick="show(2)">← All artifacts</button>'+profile+'</div><p><small>'+c.place+'</small></p><h2>'+c.name+'</h2><p>'+c.intro+'</p><div class="plates">'+c.items.map((a,i)=>
+   '<a href="#artifact-'+a.id+'"><img src="'+platePath(a)+'" alt="'+a.alt+'" loading="lazy"><span>'+(i+1)+' / '+c.items.length+' · '+a.label+'</span><b>'+a.title+'</b></a>').join('')+'</div></article>'
+ }else{
+  main.innerHTML='<div class="bar">'+galleryLink(key)+(pos?destination(c.items[pos-1],'← Previous'):'')+'<small>'+(pos+1)+' / '+c.items.length+'</small>'+(pos<c.items.length-1?destination(c.items[pos+1],'Next →'):'')+'</div>'+
+   '<div class="reader plate-reader"><section class="paper"><a target="_blank" rel="noopener" href="'+platePath(item)+'"><img src="'+platePath(item)+'" alt="'+item.alt+'">Open full image ↗</a></section><section><small>'+item.label+'</small><h2>'+item.title+'</h2><p>'+item.body+'</p><div>'+item.note+'</div><hr><small>Sources and image credits</small><p>'+item.source+'</p>'+profile+'</section></div>'
+ }
+ window.scrollTo(0,0)
+}
+function collectionResults(v){
+ return Object.entries(memorialCollections).map(([key,c])=>{
+  const match=key==='mbah-jangkung'?[kin[key].name,...kin[key].aliases]:[c.name,'Mbah Wali Hadi']
+  if(match.some(n=>n.toLowerCase().includes(v)))return galleryLink(key)
+  return c.items.filter(a=>[a.title,a.label,a.body].some(t=>t.toLowerCase().includes(v))).map(a=>'<a class="newslink" href="#artifact-'+a.id+'">'+a.title+'</a>').join('')
+ }).join('')
+}
+
 function pressIntro(){
  return '<article><small>Delpher · Dutch newspapers</small><h2>Family in the newspapers</h2>Explore family notices, medical training, literature, law and diplomacy in the Dutch-language press.'+
  '<p>Open a report for the Dutch clipping, an English summary and the evidence behind each identification. Dates below are publication dates.</p>'+
@@ -823,7 +944,7 @@ let card=(title,body)=>'<article><h2>'+title+'</h2>'+body+'</article>';
 main.innerHTML=[
 '',
 branchIndex()+card('Dr. Moewardi’s ancestors in the Pati archives','The district biography traces his father’s side to Mbah Jangkung and his mother’s side to Ario Damar. Dots mark generations still to be traced.'+patiBranches()+patiLineage)+card('Wali Hadi of Kendal','Pandu traces this line through her mother Ika and her grandfather Bambang Sarah. Wali Hadi was the father of Bambang’s father.<p>'+kendalPath()+'</p>')+card('The Uteran line','Who came before Sutedjo? Follow the evidence from Madiun to Sumoroto.<p>'+originsLink+'</p>')+card('The fourteen branches','The family’s Miro board lists these children of Sutedjo in order. Its spelling is preserved here.<ol>'+branches.map((x,i)=>'<li>'+x+(i===9?' · '+btn(3):i===1?profileLink('sudibyo','Law records'):i===8?profileLink('suryono'):i===10?profileLink('soebagio'):i===0?' · '+profileLink('sunario')+sun+'<p>A <a href="https://resolver.kb.nl/resolve?urn=MMKB04:000144650:mpeg21:a0076">9 August 1927 report in Haagsche Courant</a> describes a lawyer named Mr. Soenario who worked in Madiun, studied in the Netherlands and became a leader of the Indonesian association. The details fit Sunario’s biography. The article itself cautions that its informant could not confirm the identification in the wider story.</p>':i===13?' · Sri Palupi (1934–2004), paired with Slamet Saroso K (1930–2018)':'')+'</li>').join('')+'</ol>'),
-pressIntro()+card('Two lines in the Pati biography','The account of Moewardi’s childhood names both parents and mentions a <i>silsilah</i>, or genealogy. Follow each link to read the original wording. Dots mark gaps in the record.'+patiBranches()+patiLineage)+card('Remembering Wali Hadi at Masjid Agung Kendal','A 2016 account locates Wali Hadi’s grave behind the mosque and recalls the religious classes he led there. In 2019, KH Makmun Amin described how the community holds a <i>haul</i>, an annual remembrance, during Syawal. People gather for a public religious lesson in memory of Wali Joko, Wali Hadi and Kiai Abu Syudjak. The district also recorded the gathering on 9 May 2022.<p>'+btn(23)+'</p>'+kendalLife+' · '+kendalHaul+' · '+kendalMemorial)+card('Ataswarin in the Pati archives','The closing paragraph of the district archive’s biography separates the two children of Suprapti from the five children of Susilowati. It names Ataswarin first in the second group. '+btn(6)+btn(14)+'<p>'+pati+' · '+tok+'</p>')+card('A family search in Solo','Pati describes descendants scattering flowers at Moewardi’s statue in the hospital grounds because the family had no known grave to visit. The biography records 13 September 1948 as the day he went to practise medicine despite a warning. This archive treats it as a disappearance, with the date of death unresolved. '+pati)+card('Ina’s family in Gorontalo','Pandu identifies '+btn(4)+' as a member of the Nasiboe / Nasibu family. Marina’s biography calls her Ina Sastrowardoyo. The Gorontalo list documents both spellings of the family name.<p>'+mar+' · '+marga+'</p>')+card('<i>Kembali ke Uteran</i>','Memoir attributed to '+btn(3)+'. Pandu holds a physical copy. No pages have been digitized here. A family chart could clarify Ina’s full birth name and Sutejo’s parentage.<p>'+originsLink+'</p>')+card('Family Tree · Miro','Family-maintained outline of Sutedjo’s descendants. The readable text includes branch lists for Sunario and Palupi. Embedded images and the nested tree remain untranscribed.')+card('Family testimony','Pandu Sastrowardoyo supplied the first three generations and identified Dr. Moewardi as her great-grandfather.'),
+artifactIndex()+pressIntro()+card('Two lines in the Pati biography','The account of Moewardi’s childhood names both parents and mentions a <i>silsilah</i>, or genealogy. Follow each link to read the original wording. Dots mark gaps in the record.'+patiBranches()+patiLineage)+card('Remembering Wali Hadi at Masjid Agung Kendal','A 2016 account locates Wali Hadi’s grave behind the mosque and recalls the religious classes he led there. In 2019, KH Makmun Amin described how the community holds a <i>haul</i>, an annual remembrance, during Syawal. People gather for a public religious lesson in memory of Wali Joko, Wali Hadi and Kiai Abu Syudjak. The district also recorded the gathering on 9 May 2022.<p>'+btn(23)+'</p>'+kendalLife+' · '+kendalHaul+' · '+kendalMemorial)+card('Ataswarin in the Pati archives','The closing paragraph of the district archive’s biography separates the two children of Suprapti from the five children of Susilowati. It names Ataswarin first in the second group. '+btn(6)+btn(14)+'<p>'+pati+' · '+tok+'</p>')+card('A family search in Solo','Pati describes descendants scattering flowers at Moewardi’s statue in the hospital grounds because the family had no known grave to visit. The biography records 13 September 1948 as the day he went to practise medicine despite a warning. This archive treats it as a disappearance, with the date of death unresolved. '+pati)+card('Ina’s family in Gorontalo','Pandu identifies '+btn(4)+' as a member of the Nasiboe / Nasibu family. Marina’s biography calls her Ina Sastrowardoyo. The Gorontalo list documents both spellings of the family name.<p>'+mar+' · '+marga+'</p>')+card('<i>Kembali ke Uteran</i>','Memoir attributed to '+btn(3)+'. Pandu holds a physical copy. No pages have been digitized here. A family chart could clarify Ina’s full birth name and Sutejo’s parentage.<p>'+originsLink+'</p>')+card('Family Tree · Miro','Family-maintained outline of Sutedjo’s descendants. The readable text includes branch lists for Sunario and Palupi. Embedded images and the nested tree remain untranscribed.')+card('Family testimony','Pandu Sastrowardoyo supplied the first three generations and identified Dr. Moewardi as her great-grandfather.'),
 [['Around 1900','Sutejo reportedly adopts the name Sastrowardojo after civil service school. '+family+originsLink],['1902','Sunario is born in Madiun. '+sun],['1907','Birth of '+btn(13)+moe],['1913','Mas Sastrowardojo moves to Jakenan to teach. '+pati],['1920','Birth of '+profileLink('suryono')+' '+family],['1922','Birth of '+btn(3)+family],['1 February 1924','Born in Madiun, '+profileLink('soebagio')+' would study literature in Yogyakarta. '+languageAgency,'1924-02-01'],['1930',btn(23)+' died in 1930. His grave is behind Masjid Agung Kendal, where he taught. '+kendalLife],['11 October 1939','The announced date for the wedding of Moewardi and Susilowati in Soekoredjo. '+tok,'1939-10-11'],['1945','Dr. Moewardi participates in events surrounding Indonesia’s proclamation of independence. '+moe],['September 1948','Moewardi disappears in Solo. '+pati],['Early 1960s','Sumarsono studies urology in Los Angeles and Leiden. '+mar],['1957','Soebagio’s collection <i>Simphoni</i> appears in Yogyakarta. '+languageAgency],['1963','Soebagio earns his MA in comparative literature at Yale. '+languageAgency],['1986','John McGlynn remembers a planning meeting with Soebagio and Sapardi Djoko Damono for the Lontar Foundation. '+lontar],['18 July 1995','Soebagio dies in Jakarta at age 71. '+memorial,'1995-07-18'],['1964','Presidential decree 190 recognizes Moewardi as a national independence hero. '+tok],['10 November 1988','The provincial hospital in Surakarta takes Moewardi’s name on Heroes Day. '+pati],['2008','Death of Sumarsono Sastrowardoyo. '+family],['2015','ANTARA profiles Aswin and his fellow Chaseiro musicians. '+ant]].concat(press.filter(a=>!a.topic).map(a=>[published(a),newsLink(a)+a.summary,a.date])).sort((a,b)=>String(a[2]||a[0].match(/\d{4}/)[0]).localeCompare(b[2]||b[0].match(/\d{4}/)[0])).map(x=>card(...x)).join(''),
 [['Landoh, Kayen, Pati','The tomb of '+profileLink('mbah-jangkung')+' and the museum behind it. '+jangkungTomb+' · '+jangkungMuseum,'Makam Syekh Jangkung, Kayen, Pati, Jawa Tengah, Indonesia'],['Gorontalo, Sulawesi','Pandu traces the Nasiboe / Nasibu family of her grandmother '+btn(4)+' to Gorontalo. Her birthplace is unknown. '+marga,'Gorontalo, Sulawesi, Indonesia'],['Yogyakarta','Soebagio studied at Universitas Gadjah Mada and published his collection <i>Simphoni</i> here in 1957. '+languageAgency],['Masjid Agung Kendal','The mosque where '+btn(23)+' taught. His grave is behind the mosque. '+kendalLife,'Masjid Agung Kendal, Kabupaten Kendal, Jawa Tengah, Indonesia'],['Sukorejo, Kendal','The wedding notice spells it Soekoredjo. '+newsLink(press.find(a=>a.second))],['Jakarta','The Batavia reception and the doctor’s practice shared an address, Djoharlaan 8. '+newsLink(press.find(a=>a.second))],['Surabaya','The 1941 promotion list from NIAS names M. Soemarsono Sastrowardojo. '+newsLink(press.find(a=>a.date==='1941-08-07'))],['Uteran, Geger, Madiun','Sutedjo served as wedana here. '+sun],['Madiun','Sunario lived with his grandfather while attending school. '+sun],['Randukuning, Pati','Birthplace of Dr. Moewardi. '+pati],['Jakenan, Pati','Mas Sastrowardojo taught here. '+pati],['Kudus','Moewardi attended the Dutch-language HIS school here. '+pati],['Los Angeles, California','Sumarsono trained in urology. '+mar],['Leiden, Netherlands','The family also lived here during his training. '+mar],['Surakarta','The city’s Dr. Moewardi hospital bears his name. '+moe]].map(([x,y,mapQuery])=>card(x,y+'<p>'+link('www.google.com/maps/search/?api=1&query='+encodeURIComponent(mapQuery||x+(x.includes('California')||x.includes('Netherlands')?'':', Java, Indonesia')),'View map')+'</p>')).join(''),
 card('Five generations in view','The fan traces four grandparent lines across five generations. Its longest proposed path runs from Pandu through Aswin, Soemarsono and Sutedjo to Sastrosentono. On Ika’s side, Ataswarin and Dr. Moewardi lead to Mas Sastrowardojo and Roepeni. The Pati biography traces their lines further back to '+profileLink('mbah-jangkung')+' and '+profileLink('ario-damar')+' respectively, without naming the intervening generations. Through Bambang Sarah and his father, the family reaches Wali Hadi of Kendal.<p>'+kendalPath()+'</p><hr>Family testimony anchors the recent generations. The Branches view follows both parents’ siblings and the family of Soemarsono, including the poet Soebagio. The 1939 wedding announcement gives the names of the couple, but no names for their parents. Pandu traces Ina’s family to the Nasiboe / Nasibu of Gorontalo. The names of Ina’s parents and Bambang Sarah’s parents remain unknown. '+btn(4)+'<p>'+family+' · '+sun+' · '+pati+' · '+mar+'</p>')+card('The Sastrowardoyo name','The English and Indonesian family histories trace the family to the Javanese <i>priyayi</i>, officials in the colonial administration. They interpret <i>sastra</i> and <i>wardaya</i> as “writings of the heart” and associate the surname with Sutejo’s graduation from civil service school around 1900. Both list Sunario, Suryono, Sumarsono and Subagio among his children. The accounts overlap and should be read as related summaries.<p>'+family+' · '+indo+'</p><p>'+profileLink('soebagio','Explore the poet’s branch')+'</p>')+card('Two families with a similar name','Pandu reports that the shared name was coincidental. Mas Sastrowardojo, the teacher from the Pati branch, and Sutedjo Sastrowardoyo, the official in the Madiun branch, belong to unrelated families in her account.<p>'+btn(27)+btn(7)+'</p>')+card('Beyond Sastrosentono','An edit in March 2024 added three possible ancestors and changed how Sastrosentono and Sutejo were related. Explore the competing accounts and two early newspaper records.<p>'+originsLink+'</p>')][tab]}
@@ -838,11 +959,12 @@ document.querySelector('#chart').innerHTML=s+'<g onclick="show(0,0)"><circle cx=
 let [name,role,info]=data[person];document.querySelector('aside').innerHTML='<small>'+role+'</small><h2>'+name+'</h2>'+info+'<hr><small>Immediate family</small><p>'+[Math.floor((person-1)/2),person*2+1,person*2+2].filter(i=>data[i]).map(btn).join('')+'</p>'+relativesOf(person)+'<hr><small>Sources</small><p>'+(refs[person]||['Pandu’s account']).join(' · ')+'</p>'
 const earlier=patiAncestors.filter(id=>person===13||kin[id].lineThrough===person)
 if(earlier.length)document.querySelector('aside').innerHTML+='<hr><small>Earlier ancestry · Pati</small>'+earlier.map(id=>'<p>Through '+data[kin[id].lineThrough][0]+'<br>'+profileLink(id)+'</p>').join('')+'<p>The biography leaves the intervening generations unnamed.</p>'+patiLineage
+if(person===23)document.querySelector('aside').innerHTML+='<p>'+galleryLink('wali-hadi')+'</p>'
 if([5,11,23].includes(person))document.querySelector('aside').innerHTML+='<hr><small>Kendal · Five generations</small><p>'+kendalPath()+'</p>'
 if([0,7,15].includes(person))document.querySelector('aside').innerHTML+='<p>'+originsLink+'</p>'
 if(person===4)document.querySelector('aside').innerHTML+='<hr><small>Nasiboe / Nasibu in print</small><p>These notices illustrate the spellings. Neither links H. Nasiboe to Ina.</p>'+pressList(press.filter(a=>a.topic==='nasiboe'))
 const related=press.filter(a=>a.people.includes(person))
 if(related.length)document.querySelector('aside').innerHTML+='<hr><small>Newspaper records</small>'+pressList(related)
 }
-q.oninput=()=>{let v=q.value.trim().toLowerCase();results.innerHTML=v?data.map(([name],i)=>(name+({3:' Soemarsono Sastrowardojo Sastrowardjojo',4:' Inna Ina Sastrowardoyo Gorontalo '+['Ina','Inneke','Inna'].flatMap(n=>['Nasiboe','Nasibu'].map(m=>n+' '+m)).join(' '),6:' Kamarijah',8:' Ratna Soejati',14:' Soesilowati',23:' Mbah Wali Hadi Kendal Masjid Agung Kendal'}[i]||'')+(['','','',' Sumarsono Sumarson','','','',' Sutejo Sastrowardojo'][i]||'')).toLowerCase().includes(v)?btn(i):'').join('')+Object.entries(kin).filter(([id,k])=>[k.name,...(k.aliases||[])].some(s=>s.toLowerCase().includes(v))).map(([id])=>profileLink(id)).join('')+press.filter(a=>[a.title,a.summary,a.excerpt,a.date].join(' ').toLowerCase().includes(v)).map(a=>newsLink(a)).join('')+(originsTerms.some(x=>x.toLowerCase().includes(v))?originsLink:'')+(branches.some(x=>x.toLowerCase().includes(v))?'<button onclick="show(1)">Browse branches</button>':'')||'No matches':''};route()
+q.oninput=()=>{let v=q.value.trim().toLowerCase();results.innerHTML=v?data.map(([name],i)=>(name+({3:' Soemarsono Sastrowardojo Sastrowardjojo',4:' Inna Ina Sastrowardoyo Gorontalo '+['Ina','Inneke','Inna'].flatMap(n=>['Nasiboe','Nasibu'].map(m=>n+' '+m)).join(' '),6:' Kamarijah',8:' Ratna Soejati',14:' Soesilowati',23:' Mbah Wali Hadi Kendal Masjid Agung Kendal'}[i]||'')+(['','','',' Sumarsono Sumarson','','','',' Sutejo Sastrowardojo'][i]||'')).toLowerCase().includes(v)?btn(i):'').join('')+Object.entries(kin).filter(([id,k])=>[k.name,...(k.aliases||[])].some(s=>s.toLowerCase().includes(v))).map(([id])=>profileLink(id)).join('')+press.filter(a=>[a.title,a.summary,a.excerpt,a.date].join(' ').toLowerCase().includes(v)).map(a=>newsLink(a)).join('')+(v.length>2?collectionResults(v):'')+(originsTerms.some(x=>x.toLowerCase().includes(v))?originsLink:'')+(branches.some(x=>x.toLowerCase().includes(v))?'<button onclick="show(1)">Browse branches</button>':'')||'No matches':''};route()
 </script></html>
